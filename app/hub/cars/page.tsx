@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getVehicles } from "@/lib/hub/data";
+import { getVehicles, vehicleBusiness } from "@/lib/hub/data";
 import { addBooking, addVehicle, updateVehicle } from "@/app/hub/actions";
 import ActionForm from "@/components/hub/ActionForm";
 import { MaintenanceForm, MaintenanceList } from "@/components/hub/Maintenance";
@@ -8,7 +8,7 @@ import { Amount, CheckLine, Disclosure, DoubleRule, Empty, Field, Figure, PageHe
 import { dateInPhoenix, num, phoenixToday } from "@/components/hub/format";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: { absolute: "Cars | Private hub" }, robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: { absolute: "Vehicles & RVs | Private hub" }, robots: { index: false, follow: false } };
 
 type VehicleRow = Awaited<ReturnType<typeof getVehicles>>[number];
 
@@ -21,10 +21,13 @@ const STATUS: Record<VehicleRow["status"], { label: string; tone: "pos" | "neg" 
 };
 const STATUS_ORDER: VehicleRow["status"][] = ["active", "planned", "paused", "maintenance", "sold"];
 
+const PLATFORMS = ["Turo", "Outdoorsy"];
+const platformLabel = (p: string | null | undefined) => (vehicleBusiness(p) === "outdoorsy" ? "Outdoorsy" : "Turo");
+
 const isOwn = (party: string | null | undefined) => !party || party.trim().toLowerCase() === "owner";
 const partyLabel = (party: string | null | undefined) => (isOwn(party) ? "Yours" : String(party).trim());
 
-// Vehicle P&L carries no currency column; the Turo book is kept in US dollars.
+// Vehicle P&L carries no currency column; the Turo and Outdoorsy books are kept in US dollars.
 const CUR = "USD";
 
 function CarRow({ v, open, today }: { v: VehicleRow; open: boolean; today: string }) {
@@ -33,6 +36,7 @@ function CarRow({ v, open, today }: { v: VehicleRow; open: boolean; today: strin
   const upcoming = v.upcoming.slice().sort((a, b) => String(a.start_at).localeCompare(String(b.start_at)));
   const next = upcoming[0];
   const recent = v.bookings.filter((b) => b.status === "completed").slice(0, 5);
+  const plat = platformLabel(v.platform);
 
   return (
     <article id={`car-${v.id}`} className="scroll-mt-32 border-b border-line-strong py-7">
@@ -41,6 +45,7 @@ function CarRow({ v, open, today }: { v: VehicleRow; open: boolean; today: strin
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <h3 className="font-display text-[24px] leading-tight tracking-[-0.02em] text-ink">{v.name}</h3>
             <Pill tone={st.tone}>{st.label}</Pill>
+            <Pill tone="navy">{plat}</Pill>
             <Pill tone={isOwn(v.owner_party) ? "mute" : "navy"} dot={!isOwn(v.owner_party)}>
               {partyLabel(v.owner_party)}
             </Pill>
@@ -171,13 +176,13 @@ function CarRow({ v, open, today }: { v: VehicleRow; open: boolean; today: strin
                   <option value="cancelled">Cancelled</option>
                 </select>
               </Field>
-              <Field label="Turo reference" hint="optional">
+              <Field label={`${plat} reference`} hint="optional">
                 <input name="platform_ref" autoComplete="off" className={inputCls} />
               </Field>
               <Field label="Gross" hint="what the guest paid">
                 <input name="gross" inputMode="decimal" placeholder="0.00" autoComplete="off" className={`${inputCls} tabular`} />
               </Field>
-              <Field label="Turo fee">
+              <Field label={`${plat} fee`}>
                 <input name="platform_fee" inputMode="decimal" placeholder="0.00" autoComplete="off" className={`${inputCls} tabular`} />
               </Field>
               <Field label="Miles" hint="optional">
@@ -188,7 +193,7 @@ function CarRow({ v, open, today }: { v: VehicleRow; open: boolean; today: strin
               </Field>
             </div>
             <p className="mt-4 text-[12.5px] leading-relaxed text-ink-dim">
-              A completed trip books its net payout (gross less the Turo fee) as Turo income on the day the trip ends. Upcoming and
+              A completed trip books its net payout (gross less the {plat} fee) as {plat} income on the day the trip ends. Upcoming and
               cancelled trips book nothing.
             </p>
             <CheckLine name="log_income" value="off" title="Do not book the payout as income" className="mt-4">
@@ -198,10 +203,10 @@ function CarRow({ v, open, today }: { v: VehicleRow; open: boolean; today: strin
         </Disclosure>
 
         <Disclosure label="Log maintenance">
-          <MaintenanceForm vehicleId={v.id} currency={CUR} today={today} book="Turo" />
+          <MaintenanceForm vehicleId={v.id} currency={CUR} today={today} book={plat} />
         </Disclosure>
 
-        <Disclosure label="Edit car">
+        <Disclosure label="Edit vehicle">
           <ActionForm action={updateVehicle} submitLabel="Save changes" successMessage="Saved." resetOnSuccess={false}>
             <input type="hidden" name="id" value={v.id} />
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -229,6 +234,15 @@ function CarRow({ v, open, today }: { v: VehicleRow; open: boolean; today: strin
               <Field label="Owned by" hint="owner = you">
                 <input name="owner_party" list="owner-parties" defaultValue={v.owner_party || "owner"} className={inputCls} />
               </Field>
+              <Field label="Platform">
+                <select name="platform" defaultValue={plat} className={inputCls}>
+                  {PLATFORMS.map((p) => (
+                    <option key={p} value={p}>
+                      {p}
+                    </option>
+                  ))}
+                </select>
+              </Field>
               <Field label="Tracker">
                 <input name="tracker_provider" defaultValue={v.tracker_provider ?? ""} placeholder="Bouncie" className={inputCls} />
               </Field>
@@ -242,7 +256,7 @@ function CarRow({ v, open, today }: { v: VehicleRow; open: boolean; today: strin
                 <input name="acquisition_cost" inputMode="decimal" defaultValue={v.acquisition_cost ?? ""} autoComplete="off" className={`${inputCls} tabular`} />
               </Field>
               <Field label="Listing link" hint="optional">
-                <input name="listing_url" type="url" defaultValue={v.listing_url ?? ""} placeholder="https://turo.com/..." className={inputCls} />
+                <input name="listing_url" type="url" defaultValue={v.listing_url ?? ""} placeholder="https://turo.com/... or https://www.outdoorsy.com/..." className={inputCls} />
               </Field>
               <Field label="Notes" hint="optional" className="sm:col-span-2 lg:col-span-4">
                 <textarea name="notes" rows={2} defaultValue={v.notes ?? ""} className={inputCls} />
@@ -259,6 +273,7 @@ export default async function CarsPage() {
   const vehicles = await getVehicles();
   const today = phoenixToday().iso;
   const fleet = vehicles.filter((v) => v.status !== "sold");
+  const rvCount = fleet.filter((v) => vehicleBusiness(v.platform) === "outdoorsy").length;
   const active = fleet.filter((v) => v.status === "active").length;
   const partnerCars = fleet.filter((v) => !isOwn(v.owner_party)).length;
   const trips = vehicles.reduce((s, v) => s + v.tripCount, 0);
@@ -281,16 +296,16 @@ export default async function CarsPage() {
     <>
       <PageHeader
         folio="iii."
-        section="Cars"
+        section="Vehicles & RVs"
         title={
           <>
-            The Turo <span className="italic text-teal-deep">fleet register.</span>
+            The rental <span className="italic text-teal-deep">fleet register.</span>
           </>
         }
-        lede="One line per car, whoever owns it. Built so the list can grow from one Audi to a full fleet without changing shape."
+        lede="One line per vehicle, whoever owns it: Turo cars and Outdoorsy RVs. Built so the list can grow without changing shape."
         aside={
           <a href="#add-car" className={linkCls}>
-            Add a car
+            Add a car or RV
           </a>
         }
       />
@@ -299,8 +314,12 @@ export default async function CarsPage() {
         <DoubleRule />
         <div className="grid grid-cols-2 gap-x-8 gap-y-8 py-8 md:grid-cols-3 lg:grid-cols-6">
           <Figure
-            label="Cars in fleet"
-            sub={fleet.length === 0 ? "none on file yet" : `${active} active${partnerCars > 0 ? `, ${partnerCars} partner-owned` : ""}`}
+            label="Vehicles in fleet"
+            sub={
+              fleet.length === 0
+                ? "none on file yet"
+                : `${active} active${rvCount > 0 ? `, ${rvCount} ${rvCount === 1 ? "RV" : "RVs"}` : ""}${partnerCars > 0 ? `, ${partnerCars} partner-owned` : ""}`
+            }
           >
             {fleet.length}
           </Figure>
@@ -327,14 +346,19 @@ export default async function CarsPage() {
           id="fleet"
           title="Fleet"
           action={
-            <Link href="/hub/money?business=turo" className={linkCls}>
-              See Turo entries
-            </Link>
+            <span className="flex gap-5">
+              <Link href="/hub/money?business=turo" className={linkCls}>
+                Turo entries
+              </Link>
+              <Link href="/hub/money?business=outdoorsy" className={linkCls}>
+                Outdoorsy entries
+              </Link>
+            </span>
           }
         />
         {vehicles.length === 0 ? (
-          <Empty title="No cars in the register yet.">
-            Add the 2016 Audi with the form below. Once it is here, Turo bookings, the Bouncie tracker and running costs attach to it,
+          <Empty title="No vehicles in the register yet.">
+            Add a car or RV with the form below. Once it is here, Turo or Outdoorsy bookings, the tracker and running costs attach to it,
             and Grok Bot can read the fleet through the agent API.
           </Empty>
         ) : (
@@ -347,7 +371,7 @@ export default async function CarsPage() {
       </section>
 
       <section className="mt-16" aria-labelledby="add-car">
-        <SectionHeading id="add-car" title="Add a car" note="Yours or a partner's. Figures stay separate per car." />
+        <SectionHeading id="add-car" title="Add a car or RV" note="Yours or a partner's. Figures stay separate per vehicle." />
         <Panel className="p-5 md:p-7">
           <ActionForm action={addVehicle} submitLabel="Add to fleet" pendingLabel="Adding…" successMessage="Added to the fleet.">
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -375,11 +399,20 @@ export default async function CarsPage() {
               <Field label="Owned by" hint="owner = you">
                 <input name="owner_party" list="owner-parties" defaultValue="owner" className={inputCls} />
               </Field>
+              <Field label="Platform">
+                <select name="platform" defaultValue="Turo" className={inputCls}>
+                  {PLATFORMS.map((p) => (
+                    <option key={p} value={p}>
+                      {p}
+                    </option>
+                  ))}
+                </select>
+              </Field>
               <Field label="Tracker">
                 <input name="tracker_provider" defaultValue="Bouncie" className={inputCls} />
               </Field>
-              <Field label="Listing link" hint="optional" className="sm:col-span-2 lg:col-span-4">
-                <input name="listing_url" type="url" placeholder="https://turo.com/..." className={inputCls} />
+              <Field label="Listing link" hint="optional" className="sm:col-span-2 lg:col-span-3">
+                <input name="listing_url" type="url" placeholder="https://turo.com/... or https://www.outdoorsy.com/..." className={inputCls} />
               </Field>
             </div>
             <datalist id="owner-parties">

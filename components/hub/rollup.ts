@@ -33,9 +33,6 @@ export function buildSeries(rollup: Rollup): Series[] {
   });
   const blank = () => rollup.months.map(() => zero());
 
-  // If the monthly view already carries trading rows, trust it. Otherwise derive the
-  // top line from trading_results: payouts in, fees out.
-
   const out: Series[] = [];
   BUSINESSES.forEach((b) => {
     const buckets: Record<string, Totals[]> = {};
@@ -52,11 +49,6 @@ export function buildSeries(rollup: Rollup): Series[] {
     rollup.rows
       .filter((r) => r.business === b.slug)
       .forEach((r) => add(r.currency, r.month, num(r.income), num(r.expenses), num(r.net)));
-
-    // v_monthly_pnl only reads transactions; Breakout months live in trading_results, so both always add.
-    if (b.slug === "trading") {
-      rollup.trading.forEach((t) => add("USD", t.month, num(t.payouts), num(t.fees), num(t.payouts) - num(t.fees)));
-    }
 
     if (Object.keys(buckets).length === 0) buckets.USD = blank();
 

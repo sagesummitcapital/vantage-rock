@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const LINKS = [
   { href: "/hub", label: "Overview" },
   { href: "/hub/properties", label: "Properties" },
-  { href: "/hub/cars", label: "Cars" },
+  { href: "/hub/cars", label: "Vehicles & RVs" },
   { href: "/hub/money", label: "Income & Expenses" },
   { href: "/hub/monthly", label: "Monthly" },
   { href: "/hub/journal", label: "Journal" },

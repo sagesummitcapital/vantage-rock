@@ -5,7 +5,7 @@
 import { revalidatePath } from "next/cache";
 import { requireOwner } from "@/lib/hub/owner";
 import { db } from "@/lib/hub/supabase";
-import { BUSINESSES, JOURNAL_KINDS, JOURNAL_STATUSES, type JournalKind, type JournalStatus } from "@/lib/hub/data";
+import { BUSINESSES, JOURNAL_KINDS, JOURNAL_STATUSES, vehicleBusiness, type JournalKind, type JournalStatus } from "@/lib/hub/data";
 
 export type ActionResult = { ok: boolean; error?: string };
 
@@ -18,6 +18,12 @@ const intOrNull = (f: FormData, k: string) => {
   const v = str(f, k);
   return v ? Number(v) : null;
 };
+
+/** Turo or Outdoorsy, from the vehicle's platform. */
+async function bookFor(vehicle_id: number) {
+  const { data } = await db().from("vehicles").select("platform").eq("id", vehicle_id).maybeSingle();
+  return vehicleBusiness(data?.platform);
+}
 
 async function run(fn: () => Promise<void>, paths: string[]): Promise<ActionResult> {
   try {
@@ -126,11 +132,11 @@ export async function updateProperty(_prev: ActionResult | null, f: FormData): P
   }, ["/hub", "/hub/properties"]);
 }
 
-// ---------- Cars ----------
+// ---------- Vehicles & RVs ----------
 export async function addVehicle(_prev: ActionResult | null, f: FormData): Promise<ActionResult> {
   return run(async () => {
     const name = str(f, "name");
-    if (!name) throw new Error("Give the car a name");
+    if (!name) throw new Error("Give the vehicle a name");
     const { error } = await db().from("vehicles").insert({
       name,
       year: intOrNull(f, "year"),
@@ -138,6 +144,7 @@ export async function addVehicle(_prev: ActionResult | null, f: FormData): Promi
       model: str(f, "model") || null,
       owner_party: str(f, "owner_party") || "owner",
       status: str(f, "status") || "active",
+      platform: str(f, "platform") || "Turo",
       tracker_provider: str(f, "tracker_provider") || null,
       listing_url: str(f, "listing_url") || null,
     });
@@ -228,7 +235,7 @@ export async function addMaintenance(_prev: ActionResult | null, f: FormData): P
     if (str(f, "log_expense") === "on" && cost && cost > 0) {
       const { error: e2 } = await db().from("transactions").insert({
         txn_date: opened_on,
-        business: property_id ? "rentals" : "turo",
+        business: property_id ? "rentals" : await bookFor(vehicle_id!),
         property_id, vehicle_id,
         direction: "expense",
         category: "repairs",
@@ -250,11 +257,11 @@ export async function closeMaintenance(id: number): Promise<ActionResult> {
   }, ALL);
 }
 
-// ---------- Cars: edit ----------
+// ---------- Vehicles & RVs: edit ----------
 export async function updateVehicle(_prev: ActionResult | null, f: FormData): Promise<ActionResult> {
   return run(async () => {
     const id = intOrNull(f, "id");
-    if (!id) throw new Error("Missing car");
+    if (!id) throw new Error("Missing vehicle");
     const { error } = await db().from("vehicles").update({
       name: str(f, "name") || undefined,
       year: intOrNull(f, "year"),
@@ -262,6 +269,7 @@ export async function updateVehicle(_prev: ActionResult | null, f: FormData): Pr
       model: str(f, "model") || null,
       owner_party: str(f, "owner_party") || "owner",
       status: str(f, "status") || undefined,
+      platform: str(f, "platform") || undefined,
       tracker_provider: str(f, "tracker_provider") || null,
       tracker_device_id: str(f, "tracker_device_id") || null,
       listing_url: str(f, "listing_url") || null,
@@ -273,7 +281,7 @@ export async function updateVehicle(_prev: ActionResult | null, f: FormData): Pr
   }, ALL);
 }
 
-// ---------- Turo trips ----------
+// ---------- Trips (Turo and Outdoorsy) ----------
 export async function addBooking(_prev: ActionResult | null, f: FormData): Promise<ActionResult> {
   return run(async () => {
     const vehicle_id = intOrNull(f, "vehicle_id");
@@ -281,7 +289,7 @@ export async function addBooking(_prev: ActionResult | null, f: FormData): Promi
     const end = dateOrNull(f, "end_date") ?? start;
     const gross = num(f, "gross") ?? 0;
     const fee = num(f, "platform_fee") ?? 0;
-    if (!vehicle_id) throw new Error("Missing car");
+    if (!vehicle_id) throw new Error("Missing vehicle");
     if (!start) throw new Error("Add the trip start date");
     const status = str(f, "status") || "completed";
     const { data, error } = await db().from("bookings").insert({
@@ -295,45 +303,24 @@ export async function addBooking(_prev: ActionResult | null, f: FormData): Promi
       notes: str(f, "notes") || null,
     }).select("id").single();
     if (error) throw new Error(error.message);
-    // Completed trips book their net payout as Turo income (default on).
+    // Completed trips book their net payout as income to the vehicle's book, Turo or Outdoorsy (default on).
     if (status === "completed" && str(f, "log_income") !== "off" && gross - fee > 0) {
+      const book = await bookFor(vehicle_id);
+      const label = book === "outdoorsy" ? "Outdoorsy" : "Turo";
       const { error: e2 } = await db().from("transactions").insert({
         txn_date: end,
-        business: "turo",
+        business: book,
         vehicle_id,
         booking_id: data.id,
         direction: "income",
         category: "trip",
         amount: Math.round((gross - fee) * 100) / 100,
         currency: "USD",
-        description: str(f, "platform_ref") ? `Turo trip ${str(f, "platform_ref")}` : "Turo trip",
-        source: "turo",
+        description: str(f, "platform_ref") ? `${label} trip ${str(f, "platform_ref")}` : `${label} trip`,
+        source: book,
       });
       if (e2) throw new Error(e2.message);
     }
   }, ALL);
 }
 
-// ---------- Breakout / prop trading: monthly top line ----------
-export async function saveTradingMonth(_prev: ActionResult | null, f: FormData): Promise<ActionResult> {
-  return run(async () => {
-    const m = str(f, "month");
-    if (!/^\d{4}-\d{2}$/.test(m)) throw new Error("Pick a month");
-    const { error } = await db().from("trading_results").upsert({
-      month: `${m}-01`,
-      account: str(f, "account") || "Breakout",
-      net_pnl: num(f, "net_pnl") ?? 0,
-      payouts: num(f, "payouts") ?? 0,
-      fees: num(f, "fees") ?? 0,
-      notes: str(f, "notes") || null,
-    }, { onConflict: "month,account" });
-    if (error) throw new Error(error.message);
-  }, ALL);
-}
-
-export async function deleteTradingMonth(id: number): Promise<ActionResult> {
-  return run(async () => {
-    const { error } = await db().from("trading_results").delete().eq("id", id);
-    if (error) throw new Error(error.message);
-  }, ALL);
-}

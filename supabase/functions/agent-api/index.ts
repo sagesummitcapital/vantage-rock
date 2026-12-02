@@ -52,7 +52,6 @@ const HUB: Record<string, { table: string; order: string; asc?: boolean; filters
   bookings: { table: "bookings", order: "start_at", filters: ["vehicle_id"] },
   transactions: { table: "transactions", order: "txn_date", filters: ["property_id", "vehicle_id"] },
   maintenance: { table: "maintenance", order: "opened_on", filters: ["property_id", "vehicle_id"] },
-  trading: { table: "trading_results", order: "month" },
   content: { table: "content_posts", order: "posted_on" },
   businesses: { table: "businesses", order: "slug", asc: true },
 };
@@ -141,14 +140,13 @@ Deno.serve(async (req) => {
       from.setUTCDate(1);
       from.setUTCMonth(from.getUTCMonth() - (months - 1));
       const fromStr = from.toISOString().slice(0, 10);
-      const [pnl, props, cars, trading] = await Promise.all([
+      const [pnl, props, cars] = await Promise.all([
         db.from("v_monthly_pnl").select("*").gte("month", fromStr).order("month", { ascending: false }),
         db.from("v_property_cashflow").select("*").gte("month", fromStr).order("month", { ascending: false }),
         db.from("v_vehicle_pnl").select("*").gte("month", fromStr).order("month", { ascending: false }),
-        db.from("trading_results").select("*").gte("month", fromStr).order("month", { ascending: false }),
       ]);
-      for (const r of [pnl, props, cars, trading]) if (r.error) throw r.error;
-      return json({ from: fromStr, monthly_by_business: pnl.data, properties: props.data, vehicles: cars.data, trading: trading.data });
+      for (const r of [pnl, props, cars]) if (r.error) throw r.error;
+      return json({ from: fromStr, monthly_by_business: pnl.data, properties: props.data, vehicles: cars.data });
     }
 
     const res = HUB[route[0]];

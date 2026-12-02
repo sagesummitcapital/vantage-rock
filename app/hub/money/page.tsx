@@ -144,7 +144,7 @@ export default async function MoneyPage({ searchParams }: { searchParams: { [key
         <SectionHeading id="entries" title="Entries" note={businessName ?? "All books"} />
         {transactions.length === 0 ? (
           <Empty title={businessName ? `No entries for ${businessName} yet.` : "The ledger is empty."}>
-            Add the first transaction below. Rent received, a Turo payout, a repair bill, a Breakout fee: each one is a single line.
+            Add the first transaction below. Rent received, a Turo or Outdoorsy payout, a repair bill, an advisory retainer: each one is a single line.
             Grok Bot and Claude can also post entries through the agent API, and they land in this same table.
           </Empty>
         ) : (

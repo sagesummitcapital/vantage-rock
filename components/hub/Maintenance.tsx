@@ -1,4 +1,4 @@
-// Maintenance list and add form, shared by the Properties and Cars pages.
+// Maintenance list and add form, shared by the Properties and Vehicles & RVs pages.
 // Server components: the actions are imported here and handed to the client wrappers.
 import type { Maintenance } from "@/lib/hub/data";
 import { addMaintenance, closeMaintenance } from "@/app/hub/actions";

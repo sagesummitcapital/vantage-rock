@@ -1,6 +1,6 @@
 # Private hub: setup
 
-The hub lives at **vantagerockfinancial.com/hub**: Overview, Properties, Cars, Income & Expenses and Journal.
+The hub lives at **vantagerockfinancial.com/hub**: Overview, Properties, Vehicles & RVs, Income & Expenses, Monthly and Journal.
 It is completely separate from Moonbag, with its own Clerk app, its own Supabase project, its own keys and its own env names.
 The marketing pages stay public and the `/ops` floor keeps its own password. Neither changes.
 

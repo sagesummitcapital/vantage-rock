@@ -1,13 +1,20 @@
 // Read layer for the private hub. Server-only (uses the service-role client).
 import { db, isSupabaseConfigured } from "./supabase";
 
-export type Business = "rentals" | "turo" | "advisory" | "trading";
+// Vantage Rock scope: rentals (TurboTenant properties, Turo cars, Outdoorsy RVs) plus fractional CFO advisory.
+// Prop trading, Robinhood and Coinbase live in Moonbag and are never tracked here.
+export type Business = "rentals" | "turo" | "outdoorsy" | "advisory";
 export const BUSINESSES: { slug: Business; name: string }[] = [
-  { slug: "rentals", name: "Rentals" },
+  { slug: "rentals", name: "Property rentals" },
   { slug: "turo", name: "Turo" },
+  { slug: "outdoorsy", name: "Outdoorsy" },
   { slug: "advisory", name: "Vantage Rock" },
-  { slug: "trading", name: "Prop trading" },
 ];
+
+/** Which book a vehicle's trips and costs go to, from its platform. */
+export function vehicleBusiness(platform: string | null | undefined): Business {
+  return (platform ?? "").toLowerCase().includes("outdoorsy") ? "outdoorsy" : "turo";
+}
 
 export type JournalKind = "instruction" | "decision" | "note" | "shipped" | "question";
 export const JOURNAL_KINDS: JournalKind[] = ["instruction", "decision", "note", "shipped", "question"];
@@ -113,7 +120,6 @@ export type Maintenance = {
 
 export type MonthlyRow = { month: string; business: Business; currency: string; income: number | null; expenses: number | null; net: number };
 export type EntityMonth = { month: string; name: string; income: number; expenses: number; net: number; currency?: string; property_id?: number; vehicle_id?: number };
-export type TradingMonth = { id: number; month: string; account: string; net_pnl: number; payouts: number; fees: number; notes: string | null };
 
 const n = (v: unknown) => (v == null ? 0 : Number(v));
 
@@ -168,7 +174,7 @@ export async function getProperties() {
   });
 }
 
-// ---------- Turo ----------
+// ---------- Vehicles & RVs (Turo, Outdoorsy) ----------
 export async function getVehicles() {
   const since = monthStart(11);
   const [vehicles, bookings, pnl, maint] = await Promise.all([
@@ -207,16 +213,12 @@ export async function getTransactions(opts: { business?: Business; from?: string
 /** Monthly roll-up across all businesses (the "CFO of my own businesses" view). */
 export async function getRollup(months = 12) {
   const since = monthStart(months - 1);
-  const [rows, trading] = await Promise.all([
-    q<MonthlyRow>(db().from("v_monthly_pnl").select("*").gte("month", since)),
-    q<TradingMonth>(db().from("trading_results").select("*").gte("month", since).order("month", { ascending: false })),
-  ]);
+  const rows = await q<MonthlyRow>(db().from("v_monthly_pnl").select("*").gte("month", since));
   const clean = rows.map((r) => ({ ...r, income: n(r.income), expenses: n(r.expenses), net: n(r.net) }));
   const monthsList = Array.from({ length: months }, (_, i) => monthStart(months - 1 - i));
   return {
     months: monthsList,
     rows: clean,
-    trading: trading.map((t) => ({ ...t, net_pnl: n(t.net_pnl), payouts: n(t.payouts), fees: n(t.fees) })),
   };
 }
 
@@ -244,11 +246,6 @@ export async function getLookups() {
 }
 
 // ---------- Monthly entries ----------
-export async function getTrading(limit = 36) {
-  const rows = await q<TradingMonth>(db().from("trading_results").select("*").order("month", { ascending: false }).limit(limit));
-  return rows.map((t) => ({ ...t, net_pnl: n(t.net_pnl), payouts: n(t.payouts), fees: n(t.fees) }));
-}
-
 /** Recent month-level entries (any business), for the Monthly page. */
 export async function getRecentMonthly(limit = 40) {
   return getTransactions({ limit });

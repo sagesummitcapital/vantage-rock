@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getOverview, type Business, type JournalEntry } from "@/lib/hub/data";
+import { getOverview, vehicleBusiness, type Business, type JournalEntry } from "@/lib/hub/data";
 import { buildSeries, hasActivity, scaleFor, totalsByCurrency, type CurrencyTotals, type Totals } from "@/components/hub/rollup";
 import SparkBars from "@/components/hub/SparkBars";
 import { ApproveButton } from "@/components/hub/JournalControls";
 import { Amount, DoubleRule, Empty, Figure, PageHeader, Pill, SectionHeading, capsCls, linkCls } from "@/components/hub/ui";
-import { dateTime, money, monthInitial, monthLong, monthYear, num } from "@/components/hub/format";
+import { dateTime, monthInitial, monthLong, monthYear } from "@/components/hub/format";
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -14,15 +14,14 @@ export const metadata: Metadata = { title: { absolute: "Overview | Private hub" 
 const AREA_HREF: Record<Business, string> = {
   rentals: "/hub/properties",
   turo: "/hub/cars",
+  outdoorsy: "/hub/cars",
   advisory: "/hub/money?business=advisory",
-  trading: "/hub/money?business=trading",
 };
 
 const ADD_LINKS = [
   { href: "/hub/properties#add-property", label: "Property" },
-  { href: "/hub/cars#add-car", label: "Car" },
-  { href: "/hub/cars#fleet", label: "Turo trip" },
-  { href: "/hub/monthly#trading", label: "Breakout month" },
+  { href: "/hub/cars#add-car", label: "Car or RV" },
+  { href: "/hub/cars#fleet", label: "Turo or Outdoorsy trip" },
   { href: "/hub/monthly#other", label: "Monthly income or expense" },
 ];
 
@@ -82,13 +81,11 @@ export default async function HubOverview() {
 
   const live = properties.filter((p) => p.status !== "sold");
   const rented = live.filter((p) => p.status === "rented").length;
-  const fleet = vehicles.filter((v) => v.status !== "sold");
+  const notSold = vehicles.filter((v) => v.status !== "sold");
+  const rvs = notSold.filter((v) => vehicleBusiness(v.platform) === "outdoorsy");
+  const fleet = notSold.filter((v) => vehicleBusiness(v.platform) === "turo");
   const activeCars = fleet.filter((v) => v.status === "active").length;
   const partners = fleet.filter((v) => v.owner_party && v.owner_party.toLowerCase() !== "owner").length;
-  const trading = rollup.trading.reduce(
-    (s, t) => ({ pnl: s.pnl + num(t.net_pnl), payouts: s.payouts + num(t.payouts), fees: s.fees + num(t.fees) }),
-    { pnl: 0, payouts: 0, fees: 0 }
-  );
   const t12 = (b: Business) => series.filter((s) => s.business === b);
 
   const awaiting = journal.filter((e) => e.author !== "owner" && (e.kind === "instruction" || e.kind === "decision") && !e.owner_approved);
@@ -96,7 +93,7 @@ export default async function HubOverview() {
   const areas: { business: Business; name: string; headline: string; detail: string }[] = [
     {
       business: "rentals",
-      name: "Rentals",
+      name: "Property rentals",
       headline: live.length === 0 ? "No properties on file" : `${live.length} ${live.length === 1 ? "property" : "properties"}`,
       detail: live.length === 0 ? "Phoenix and Greece, once the rows are in." : `${rented} rented, ${live.length - rented} not. Phoenix in USD, Greece in EUR.`,
     },
@@ -106,23 +103,23 @@ export default async function HubOverview() {
       headline: fleet.length === 0 ? "No cars on file" : `${fleet.length} ${fleet.length === 1 ? "car" : "cars"}`,
       detail:
         fleet.length === 0
-          ? "Add the Audi on the Cars page to start the fleet register."
+          ? "Add the Audi on the Vehicles & RVs page to start the fleet register."
           : `${activeCars} active${partners > 0 ? `, ${partners} belonging to a partner` : ""}.`,
+    },
+    {
+      business: "outdoorsy",
+      name: "Outdoorsy",
+      headline: rvs.length === 0 ? "No RVs on file" : `${rvs.length} ${rvs.length === 1 ? "RV" : "RVs"}`,
+      detail:
+        rvs.length === 0
+          ? "Add the Heartland Mallard 185 on the Vehicles & RVs page."
+          : `${rvs.filter((v) => v.status === "active").length} active. RV rentals through Outdoorsy.`,
     },
     {
       business: "advisory",
       name: "Vantage Rock",
       headline: "Advisory and content",
       detail: "Fractional CFO work, plus LinkedIn and X.",
-    },
-    {
-      business: "trading",
-      name: "Prop trading",
-      headline: "Top line only",
-      detail:
-        rollup.trading.length === 0
-          ? "Breakout payouts and fees, by month. Nothing recorded yet."
-          : `Breakout, 12 months: account P&L ${money(trading.pnl)}, payouts ${money(trading.payouts)}, fees ${money(trading.fees)}.`,
     },
   ];
 
