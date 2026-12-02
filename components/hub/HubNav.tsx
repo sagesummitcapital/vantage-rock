@@ -10,6 +10,7 @@ const LINKS = [
   { href: "/hub/cars", label: "Cars" },
   { href: "/hub/money", label: "Income & Expenses" },
   { href: "/hub/monthly", label: "Monthly" },
+  { href: "/hub/books", label: "Books" },
   { href: "/hub/journal", label: "Journal" },
 ];
 
