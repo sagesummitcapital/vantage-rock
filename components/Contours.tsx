@@ -26,7 +26,17 @@ function parse(d: string) {
   return { pts: nums, closed };
 }
 
-export default function Contours({ className = "" }: { className?: string }) {
+export default function Contours({
+  className = "",
+  glow = "#E6CFA0",
+  id = "vr",
+}: {
+  className?: string;
+  /** Colour the lines take on under the cursor. */
+  glow?: string;
+  /** Unique per instance, so two drawings on one page don't share a mask. */
+  id?: string;
+}) {
   const svgRef = useRef<SVGSVGElement>(null);
   const baseRefs = useRef<(SVGPathElement | null)[]>([]);
   const glowRefs = useRef<(SVGPathElement | null)[]>([]);
@@ -145,18 +155,18 @@ export default function Contours({ className = "" }: { className?: string }) {
       aria-hidden
     >
       <defs>
-        <radialGradient id="vr-spot-fade">
+        <radialGradient id={`${id}-spot-fade`}>
           <stop offset="0" stopColor="#fff" />
           <stop offset="0.55" stopColor="#fff" stopOpacity="0.55" />
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </radialGradient>
-        <mask id="vr-spot" maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
+        <mask id={`${id}-spot`} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
           <circle
             ref={spotRef}
             cx="-999"
             cy="-999"
             r={RADIUS * 1.25}
-            fill="url(#vr-spot-fade)"
+            fill={`url(#${id}-spot-fade)`}
             style={{ opacity: 0 }}
           />
         </mask>
@@ -183,7 +193,7 @@ export default function Contours({ className = "" }: { className?: string }) {
       </g>
 
       {/* The same lines in brass, visible only around the cursor */}
-      <g stroke="#E6CFA0" mask="url(#vr-spot)">
+      <g stroke={glow} mask={`url(#${id}-spot)`}>
         {ALL.map((d, i) => (
           <path
             key={i}

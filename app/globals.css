@@ -11,15 +11,18 @@
   --teal-deep: #0A5F5A;
 
   /* Light surfaces */
-  --paper: #F4F5F2;
+  --paper: #FBFBF9;
   --paper-raised: #FFFFFF;
-  --paper-sunken: #E9ECE8;
+  --paper-sunken: #F3F4F0;
   --paper-contrast: #0B1A2A;
 
   /* Semantic */
-  --bg: #F4F5F2;
+  --bg: #FBFBF9;
   --bg-raised: #FFFFFF;
-  --bg-sunken: #E9ECE8;
+  --bg-sunken: #F3F4F0;
+
+  /* Motion: one easing family for every enter on the site */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ink: #0B1A2A;
   --ink-muted: #4C5D6B;
   --ink-dim: #74838F;
@@ -141,7 +144,7 @@ p {
   display: none;
 }
 
-/* Hero contour lines draw in once on load. The only ambient motion on the site. */
+/* Hero contour lines draw in once on load. */
 .contour-line {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -204,4 +207,155 @@ p {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Redesign, Dec 2026                                                  */
+/* ------------------------------------------------------------------ */
+
+/* Cards that carry a faint light under the cursor (SpotlightCard). */
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+  background: radial-gradient(
+    420px circle at var(--sx, 50%) var(--sy, 50%),
+    rgba(15, 127, 120, 0.07),
+    transparent 62%
+  );
+}
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--sx, 50%) var(--sy, 50%),
+    rgba(15, 127, 120, 0.55),
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@media (hover: hover) {
+  .spotlight-card:hover::before,
+  .spotlight-card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Hero headline: solid ink at rest. Under the cursor the letters take on
+   verdigris, the way the contour lines do. Driven by --hx / --hy on the h1. */
+.hero-line {
+  color: var(--ink);
+  /* Room for descenders and the italic overhang, so the lit fill never clips. */
+  padding: 0 0.08em 0.12em 0;
+  margin: 0 -0.08em -0.12em 0;
+}
+.hero-line--accent {
+  color: var(--teal-deep);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-type.is-lit .hero-line {
+    background-image: radial-gradient(
+      var(--hr, 260px) circle at var(--hx, -999px) var(--hy, -999px),
+      var(--teal) 0%,
+      var(--teal) 22%,
+      var(--line-ink, var(--ink)) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .hero-type.is-lit .hero-line--accent {
+    --line-ink: var(--teal-deep);
+    background-image: radial-gradient(
+      var(--hr, 260px) circle at var(--hx, -999px) var(--hy, -999px),
+      var(--brass) 0%,
+      var(--brass) 18%,
+      var(--teal-deep) 100%
+    );
+  }
+}
+
+/* A live indicator: a solid dot with one soft ring that breathes. */
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--teal);
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 1px solid var(--teal);
+  opacity: 0;
+  animation: live-ring 2.4s var(--ease-out) infinite;
+}
+@keyframes live-ring {
+  0% { transform: scale(0.6); opacity: 0.55; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* A hairline that a short teal segment travels along (How it works). */
+.flow-track {
+  position: relative;
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+.flow-track::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  width: 18%;
+  background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  animation: flow-run 4.8s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  animation-play-state: var(--flow-state, paused);
+}
+@keyframes flow-run {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(560%); }
+}
+
+/* Agent console: a step that is still being worked shows a small rotating arc. */
+.step-spin {
+  animation: step-spin 0.9s linear infinite;
+  transform-origin: 50% 50%;
+}
+@keyframes step-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Thin bar that fills while an agent run plays (auto-advance timer). */
+.run-progress {
+  transform-origin: 0 50%;
+}
+
+/* Horizontal scroller without a visible bar (agent list on phones). */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

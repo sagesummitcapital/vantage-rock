@@ -1,13 +1,20 @@
+"use client";
+
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import { EASE_OUT } from "@/lib/motion";
 
 /**
- * Sections used to fade and slide in one by one on scroll. Content now
- * simply is where it is; the hero's opening sequence is the one piece of
- * motion on the page. The props are kept so existing call sites still work.
+ * Content rises a short distance and settles as it enters the viewport.
+ * Once only. Never scales, never slides sideways. Reduced-motion visitors get a
+ * plain fade (see MotionProvider).
  */
 export default function Reveal({
   children,
   className = "",
+  delay = 0,
+  y = 18,
+  once = true,
 }: {
   children: ReactNode;
   delay?: number;
@@ -15,5 +22,15 @@ export default function Reveal({
   className?: string;
   once?: boolean;
 }) {
-  return <div className={className}>{children}</div>;
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once, margin: "0px 0px -8% 0px" }}
+      transition={{ duration: 0.85, delay, ease: EASE_OUT }}
+    >
+      {children}
+    </motion.div>
+  );
 }

@@ -12,6 +12,7 @@ import {
   LOCATION,
   SAME_AS,
 } from "@/lib/site";
+import MotionProvider from "@/components/MotionProvider";
 import "./globals.css";
 
 // Self-hosted Newsreader — a transitional serif with true optical sizing,
@@ -77,7 +78,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F4F5F2",
+  themeColor: "#FBFBF9",
   width: "device-width",
   initialScale: 1,
 };
@@ -160,7 +161,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

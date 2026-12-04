@@ -14,6 +14,7 @@ import FAQ from "@/components/sections/FAQ";
 import FinalCTA from "@/components/sections/FinalCTA";
 import Footer from "@/components/Footer";
 import { FAQS } from "@/lib/faqs";
+import { AGENTS } from "@/lib/agents";
 import {
   SITE_URL,
   SITE_NAME,
@@ -93,6 +94,13 @@ export default function Home() {
       isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
       about: { "@id": `${SITE_URL}/#organization` },
       author: { "@id": `${SITE_URL}/#founder` },
+      potentialAction: {
+        "@type": "ReserveAction",
+        name: "Book an Introduction Call",
+        description:
+          "A 15–30 minute fit-check call directly with the founder. Nothing to prepare. Fees are scoped after the call.",
+        target: `${SITE_URL}/#book`,
+      },
     },
     {
       "@context": "https://schema.org",
@@ -107,6 +115,29 @@ export default function Home() {
           description: s.description,
           provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
           areaServed: { "@type": "Country", name: "United States" },
+        },
+      })),
+    },
+    {
+      // The agents, as services delivered inside the fractional CFO engagement.
+      // Not sold separately; there are no list prices.
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "@id": `${SITE_URL}/#agents`,
+      name: "Finance agents run by Vantage Rock Financial",
+      description:
+        "Five agents that run the repeating finance work inside a fractional CFO engagement. A person reviews every output; nothing posts to the ledger or leaves the company unreviewed.",
+      itemListElement: AGENTS.map((a, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "Service",
+          name: a.name,
+          description: `${a.does} Question it answers: ${a.q} Reads: ${a.reads}. Review gate: ${a.gate.what}, signed off by ${a.gate.who.toLowerCase()}.`,
+          serviceType: "AI agent for finance operations",
+          provider: { "@id": `${SITE_URL}/#organization` },
+          isRelatedTo: { "@type": "Service", name: "Fractional CFO Services" },
+          url: `${SITE_URL}/cfo-ai-agents`,
         },
       })),
     },

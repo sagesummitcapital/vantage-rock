@@ -1,5 +1,6 @@
 import Reveal from "../Reveal";
 import SectionHead from "../SectionHead";
+import SpotlightCard from "../SpotlightCard";
 import CTAButton from "../CTAButton";
 import { CTA_LABEL } from "@/lib/site";
 
@@ -89,8 +90,8 @@ export default function Engagements() {
 
         <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line lg:grid-cols-3">
           {engagements.map((e, i) => (
-            <Reveal key={e.name} delay={i * 0.08}>
-              <div className="flex h-full flex-col bg-bg-raised p-8 md:p-9">
+            <SpotlightCard key={e.name} className="bg-bg-raised">
+              <Reveal delay={i * 0.08} className="flex h-full flex-col p-8 md:p-9">
                 <div className="font-display text-[27px] tracking-tighter2 text-ink">
                   {e.name}
                 </div>
@@ -112,8 +113,8 @@ export default function Engagements() {
                     </li>
                   ))}
                 </ul>
-              </div>
-            </Reveal>
+              </Reveal>
+            </SpotlightCard>
           ))}
         </div>
 
@@ -139,7 +140,9 @@ export default function Engagements() {
             </div>
 
             <div className="flex flex-col items-start gap-4 md:items-end">
-              <CTAButton href="#book">{CTA_LABEL}</CTAButton>
+              <CTAButton href="#book" arrow>
+                {CTA_LABEL}
+              </CTAButton>
               <p className="max-w-[280px] text-[13.5px] leading-[1.55] text-ink-dim md:text-right">
                 You&apos;ll talk to me, not a salesperson. Reply within one business day.
               </p>

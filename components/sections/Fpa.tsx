@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Reveal from "../Reveal";
 import SectionHead from "../SectionHead";
+import VarianceBridge from "../VarianceBridge";
 
 /**
  * AI-forward FP&A. The five practices below are the setup we build for a
@@ -55,35 +56,40 @@ export default function Fpa() {
           </p>
         </Reveal>
 
-        <div className="overflow-hidden rounded-xl border border-line">
-          {practices.map((p, i) => (
-            <Reveal key={p.name} delay={i * 0.05}>
-              <div
-                className={`grid gap-4 bg-bg-raised p-7 md:grid-cols-[minmax(0,280px)_1fr] md:gap-10 md:p-8 ${
-                  i > 0 ? "border-t border-line" : ""
-                }`}
-              >
-                <div className="flex gap-4">
-                  <span className="tabular mt-[3px] font-mono text-[12px] text-teal">
-                    0{i + 1}
-                  </span>
-                  <h3 className="font-display text-[19px] leading-[1.25] tracking-tighter2 text-ink">
-                    {p.name}
-                  </h3>
-                </div>
-                <div>
-                  <p className="border-l-2 border-teal/40 pl-4 text-[15.5px] italic leading-[1.5] text-ink">
-                    {p.q}
-                  </p>
-                  <p className="mt-4 text-[15px] leading-[1.65] text-ink-muted">{p.does}</p>
-                </div>
-              </div>
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14">
+          {/* The output these practices produce, held in view while the list scrolls */}
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <Reveal>
+              <VarianceBridge />
             </Reveal>
-          ))}
+          </div>
+
+          <ol className="border-t border-line">
+            {practices.map((p, i) => (
+              <li key={p.name} className="border-b border-line">
+                <Reveal delay={0.04} className="group py-7 md:py-8">
+                  <div className="flex gap-4">
+                    <span className="tabular mt-[5px] font-mono text-[12px] text-teal">
+                      0{i + 1}
+                    </span>
+                    <div>
+                      <h3 className="font-display text-[21px] leading-[1.25] tracking-tighter2 text-ink">
+                        {p.name}
+                      </h3>
+                      <p className="mt-4 border-l-2 border-teal/40 pl-4 text-[15.5px] italic leading-[1.5] text-ink transition-colors duration-300 group-hover:border-teal">
+                        {p.q}
+                      </p>
+                      <p className="mt-4 text-[15px] leading-[1.65] text-ink-muted">{p.does}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
         </div>
 
         <Reveal delay={0.1}>
-          <div className="mt-8 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <div className="mt-12 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <p className="max-w-[560px] text-[15.5px] leading-[1.6] text-ink">
               AI takes on more of the drafting and checking. Your team owns the
               assumptions and signs what leaves.

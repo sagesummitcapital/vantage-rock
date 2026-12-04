@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
+import Reveal from "./Reveal";
 
 export default function SectionHead({
   label,
@@ -18,12 +19,16 @@ export default function SectionHead({
 }) {
   return (
     <div className={cn("mb-14 max-w-[860px]", className)}>
-      <div className="section-label">{label}</div>
-      <h2 className="mt-6 font-display text-display-lg">
-        <span className="text-ink">{heading}</span>
-        {dim && <span className="gradient-text-teal"> {dim}</span>}
-        {tail}
-      </h2>
+      <Reveal y={10}>
+        <div className="section-label">{label}</div>
+      </Reveal>
+      <Reveal delay={0.08}>
+        <h2 className="mt-6 font-display text-display-lg">
+          <span className="text-ink">{heading}</span>
+          {dim && <span className="gradient-text-teal"> {dim}</span>}
+          {tail}
+        </h2>
+      </Reveal>
     </div>
   );
 }

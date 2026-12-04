@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Reveal from "../Reveal";
 import SectionHead from "../SectionHead";
+import PhotoReveal from "../PhotoReveal";
 import {
   CONTACT_EMAIL,
   FOUNDER_NAME,
@@ -44,7 +45,8 @@ export default function About() {
         <div className="grid gap-12 md:grid-cols-[0.75fr_1.25fr] md:gap-16">
           <Reveal>
             <div className="relative mx-auto w-full max-w-[340px] md:mx-0">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line bg-bg-raised soft-shadow">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line bg-bg-raised shadow-[0_30px_60px_-35px_rgba(11,26,42,0.45)]">
+                <PhotoReveal className="absolute inset-0">
                 <Image
                   src="/founder.jpg"
                   alt={`${FOUNDER_NAME}, ${FOUNDER_TITLE} at Vantage Rock Financial`}
@@ -53,9 +55,10 @@ export default function About() {
                   sizes="(max-width: 768px) 100vw, 340px"
                   className="object-cover"
                 />
+                </PhotoReveal>
               </div>
               <div
-                className="pointer-events-none absolute -bottom-3 -right-3 -z-10 h-full w-full rounded-xl border border-teal/30"
+                className="pointer-events-none absolute -bottom-3 -right-3 -z-10 h-full w-full rounded-xl border border-brass/40"
                 aria-hidden
               />
 
@@ -90,7 +93,7 @@ export default function About() {
                 {depth.map((d) => (
                   <span
                     key={d}
-                    className="rounded-full border border-line bg-bg-raised px-3.5 py-1.5 text-[12.5px] text-ink-muted"
+                    className="rounded-full border border-line bg-bg-raised px-3.5 py-1.5 text-[12.5px] text-ink-muted transition-colors duration-300 hover:border-teal/40 hover:text-ink"
                   >
                     {d}
                   </span>

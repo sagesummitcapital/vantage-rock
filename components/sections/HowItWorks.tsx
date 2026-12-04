@@ -1,4 +1,9 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import Reveal from "../Reveal";
+import { EASE_OUT } from "@/lib/motion";
 import SectionHead from "../SectionHead";
 
 const stages = [
@@ -39,15 +44,21 @@ const controls = [
   },
 ];
 
-function Chevron() {
+function Chevron({ on, delay }: { on: boolean; delay: number }) {
   return (
-    <div className="flex items-center justify-center py-2 lg:py-0" aria-hidden>
+    <motion.div
+      className="flex items-center justify-center py-2 lg:py-0"
+      aria-hidden
+      initial={{ opacity: 0, x: -6 }}
+      animate={on ? { opacity: 1, x: 0 } : undefined}
+      transition={{ duration: 0.6, delay, ease: EASE_OUT }}
+    >
       <svg
         width="20"
         height="20"
         viewBox="0 0 20 20"
         fill="none"
-        className="rotate-90 text-teal/50 lg:rotate-0"
+        className="rotate-90 text-teal/60 lg:rotate-0"
       >
         <path
           d="M7 4l6 6-6 6"
@@ -57,13 +68,36 @@ function Chevron() {
           strokeLinejoin="round"
         />
       </svg>
-    </div>
+    </motion.div>
+  );
+}
+
+function Step({
+  on,
+  delay,
+  children,
+  className = "",
+}: {
+  on: boolean;
+  delay: number;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 16 }}
+      animate={on ? { opacity: 1, y: 0 } : undefined}
+      transition={{ duration: 0.8, delay, ease: EASE_OUT }}
+    >
+      {children}
+    </motion.div>
   );
 }
 
 function Panel({ k, items }: { k: string; items: string[] }) {
   return (
-    <div className="h-full rounded-xl border border-line bg-bg-raised p-6 soft-shadow">
+    <div className="h-full rounded-xl border border-line bg-bg-raised p-6">
       <div className="mono-label mb-4">{k}</div>
       <ul className="space-y-2">
         {items.map((i) => (
@@ -77,6 +111,10 @@ function Panel({ k, items }: { k: string; items: string[] }) {
 }
 
 export default function HowItWorks() {
+  const flowRef = useRef<HTMLDivElement>(null);
+  const seen = useInView(flowRef, { once: true, margin: "0px 0px -15% 0px" });
+  const live = useInView(flowRef, { margin: "0px 0px -10% 0px" });
+
   return (
     <section id="how" className="border-b border-line bg-bg-sunken">
       <div className="mx-auto max-w-[1280px] px-6 py-24 md:px-10 md:py-28">
@@ -95,61 +133,66 @@ export default function HowItWorks() {
           </p>
         </Reveal>
 
-        {/* The flow */}
-        <Reveal delay={0.08}>
+        {/* The flow. A short teal segment runs the length of it while it is on screen. */}
+        <div ref={flowRef}>
+          <div
+            className="flow-track mb-6 hidden lg:block"
+            style={{ ["--flow-state" as string]: live ? "running" : "paused" }}
+            aria-hidden
+          />
           <div className="grid items-stretch gap-2 lg:grid-cols-[1fr_auto_1fr_auto_1.15fr_auto_1fr]">
-            <Panel k={stages[0].k} items={stages[0].items} />
-            <Chevron />
-            <Panel k={stages[1].k} items={stages[1].items} />
-            <Chevron />
+            <Step on={seen} delay={0}>
+              <Panel k={stages[0].k} items={stages[0].items} />
+            </Step>
+            <Chevron on={seen} delay={0.2} />
+            <Step on={seen} delay={0.25}>
+              <Panel k={stages[1].k} items={stages[1].items} />
+            </Step>
+            <Chevron on={seen} delay={0.45} />
 
-            {/* The operator — the hinge */}
-            <div
-              className="relative h-full overflow-hidden rounded-xl p-6 shadow-[0_24px_60px_-20px_rgba(11,26,42,0.45)]"
-              style={{
-                background: "linear-gradient(160deg, #0F2235 0%, #0B1A2A 70%, #081421 100%)",
-              }}
-            >
-              <div
-                className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full blur-3xl"
-                style={{ background: "rgba(127,217,204,0.16)" }}
-                aria-hidden
-              />
-              <div className="relative">
-                <div className="mono-label mb-4" style={{ color: "#7FD9CC" }}>
-                  The operator
-                </div>
-                <p
-                  className="font-display text-[20px] leading-[1.25] tracking-tighter2"
-                  style={{ color: "#F0F4F8" }}
-                >
-                  Reviews, decides, and owns the number.
-                </p>
-                <ul className="mt-5 space-y-2">
-                  {["Reviews what the agents produced", "Applies business context", "Signs what goes out", "Answers for it in the room"].map(
-                    (i) => (
+            {/* The operator — the hinge. Raised, ruled in verdigris. */}
+            <Step on={seen} delay={0.5}>
+              <div className="relative h-full overflow-hidden rounded-xl border border-teal/35 bg-bg-raised p-6 shadow-[0_28px_60px_-30px_rgba(10,95,90,0.45)]">
+                <div className="absolute inset-x-0 top-0 h-[3px] bg-teal" aria-hidden />
+                <div
+                  className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full blur-3xl"
+                  style={{ background: "rgba(15,127,120,0.10)" }}
+                  aria-hidden
+                />
+                <div className="relative">
+                  <div className="mono-label mb-4 !text-teal">The operator</div>
+                  <p className="font-display text-[20px] leading-[1.25] tracking-tighter2 text-ink">
+                    Reviews, decides, and owns the number.
+                  </p>
+                  <ul className="mt-5 space-y-2">
+                    {[
+                      "Reviews what the agents produced",
+                      "Applies business context",
+                      "Signs what goes out",
+                      "Answers for it in the room",
+                    ].map((i) => (
                       <li
                         key={i}
-                        className="flex items-start gap-2.5 text-[13.5px] leading-[1.5]"
-                        style={{ color: "#C5D2DD" }}
+                        className="flex items-start gap-2.5 text-[13.5px] leading-[1.5] text-ink-muted"
                       >
                         <span
-                          className="mt-[7px] h-[5px] w-[5px] flex-shrink-0 rounded-full"
-                          style={{ background: "#7FD9CC" }}
+                          className="mt-[7px] h-[5px] w-[5px] flex-shrink-0 rounded-full bg-teal"
                           aria-hidden
                         />
                         {i}
                       </li>
-                    ),
-                  )}
-                </ul>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            </div>
+            </Step>
 
-            <Chevron />
-            <Panel k="Decisions" items={outputs} />
+            <Chevron on={seen} delay={0.7} />
+            <Step on={seen} delay={0.75}>
+              <Panel k="Decisions" items={outputs} />
+            </Step>
           </div>
-        </Reveal>
+        </div>
 
         {/* The controls that make it defensible */}
         <div className="mt-16">
@@ -164,8 +207,9 @@ export default function HowItWorks() {
 
           <div className="mt-9 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-3">
             {controls.map((c, i) => (
-              <Reveal key={c.t} delay={i * 0.07}>
-                <div className="h-full bg-bg-raised p-7">
+              <div key={c.t} className="bg-bg-raised">
+              <Reveal delay={i * 0.07} className="h-full p-7">
+                <div>
                   <div className="tabular font-mono text-[12px] text-teal">
                     0{i + 1}
                   </div>
@@ -175,6 +219,7 @@ export default function HowItWorks() {
                   <p className="mt-3 text-[14.5px] leading-[1.6] text-ink-muted">{c.d}</p>
                 </div>
               </Reveal>
+              </div>
             ))}
           </div>
         </div>

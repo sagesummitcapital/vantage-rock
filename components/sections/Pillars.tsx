@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Reveal from "../Reveal";
 import SectionHead from "../SectionHead";
+import SpotlightCard from "../SpotlightCard";
 
 const pillars = [
   {
@@ -79,9 +80,15 @@ export default function Pillars() {
 
         <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-2">
           {pillars.map((p, i) => (
-            <Reveal key={p.name} delay={i * 0.08}>
-              <div className="flex h-full flex-col bg-bg-raised p-8 md:p-9">
-                <div className="mono-label !text-teal">{p.n}</div>
+            <SpotlightCard key={p.name} className="group/card bg-bg-raised">
+              <Reveal delay={(i % 2) * 0.08} className="flex h-full flex-col p-8 md:p-9">
+                <div className="flex items-center gap-3">
+                  <span className="mono-label !text-teal">{p.n}</span>
+                  <span
+                    className="h-px w-8 origin-left bg-brass transition-transform duration-500 ease-out group-hover/card:scale-x-[2.2]"
+                    aria-hidden
+                  />
+                </div>
 
                 <h3 className="mt-5 font-display text-[25px] leading-[1.2] tracking-tighter2 text-ink">
                   {p.name}
@@ -111,10 +118,17 @@ export default function Pillars() {
                 {p.href && (
                   <Link
                     href={p.href}
-                    className="mt-7 inline-flex items-center gap-2 text-[13px] font-medium text-teal transition-colors hover:text-teal-deep"
+                    className="group/link mt-7 inline-flex items-center gap-2 text-[13px] font-medium text-teal transition-colors hover:text-teal-deep"
                   >
                     Read more
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      aria-hidden
+                      className="transition-transform duration-300 ease-out group-hover/link:-translate-y-[2px] group-hover/link:translate-x-[2px]"
+                    >
                       <path
                         d="M3 9L9 3M9 3H4M9 3V8"
                         stroke="currentColor"
@@ -124,8 +138,8 @@ export default function Pillars() {
                     </svg>
                   </Link>
                 )}
-              </div>
-            </Reveal>
+              </Reveal>
+            </SpotlightCard>
           ))}
         </div>
       </div>

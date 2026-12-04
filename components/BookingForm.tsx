@@ -81,7 +81,7 @@ export default function BookingForm() {
 
   if (status === "success") {
     return (
-      <div className="relative z-10 mx-auto max-w-[640px] rounded-xl border border-white/10 bg-bg-raised p-10 text-center text-ink">
+      <div className="relative z-10 mx-auto max-w-[640px] rounded-xl border border-line bg-bg-raised p-10 text-center text-ink shadow-[0_40px_80px_-45px_rgba(11,26,42,0.4)]">
         <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-teal bg-teal/10">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
             <path
@@ -113,7 +113,7 @@ export default function BookingForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="relative z-10 mx-auto max-w-[760px] rounded-xl border border-white/10 bg-bg-raised p-7 text-ink md:p-10"
+      className="relative z-10 mx-auto max-w-[760px] rounded-xl border border-line bg-bg-raised p-7 text-ink shadow-[0_40px_80px_-45px_rgba(11,26,42,0.4)] md:p-10"
     >
       <div className="mb-8 flex items-center justify-between border-b border-line pb-5">
         <span className="mono-label !text-teal">15–30 minute Introduction Call</span>
@@ -241,7 +241,7 @@ export default function BookingForm() {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex items-center justify-center rounded-md bg-navy px-7 py-[15px] text-[14px] font-medium tracking-[0.01em] text-ink-invert transition-colors duration-200 hover:bg-teal-deep disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex flex-shrink-0 items-center justify-center whitespace-nowrap rounded-md bg-navy px-7 py-[15px] text-[14px] font-medium tracking-[0.01em] text-ink-invert transition-colors duration-200 hover:bg-teal-deep disabled:cursor-not-allowed disabled:opacity-60"
         >
           {status === "submitting" ? "Sending…" : "Book an Introduction Call"}
         </button>

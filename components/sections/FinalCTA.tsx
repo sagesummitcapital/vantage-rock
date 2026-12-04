@@ -1,4 +1,5 @@
 import BookingForm from "../BookingForm";
+import Contours from "../Contours";
 import Reveal from "../Reveal";
 import {
   CONTACT_EMAIL,
@@ -15,27 +16,36 @@ const assurances = [
 
 export default function FinalCTA() {
   return (
-    <section id="book" className="relative overflow-hidden bg-navy text-ink-invert">
-      <div className="aurora-glow" aria-hidden />
-      <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden />
+    <section id="book" className="relative overflow-hidden border-b border-line bg-bg-sunken text-ink">
+      {/* The rock from the top of the page returns, fainter, so the page ends where it began. */}
+      <div
+        className="pointer-events-none absolute inset-y-0 left-[-20%] w-[120%] text-navy/[0.18] lg:left-[-14%] lg:w-[70%]"
+        style={{
+          maskImage: "linear-gradient(90deg, #000 0%, #000 45%, transparent 92%)",
+          WebkitMaskImage: "linear-gradient(90deg, #000 0%, #000 45%, transparent 92%)",
+        }}
+        aria-hidden
+      >
+        <Contours className="h-full w-full" glow="#0F7F78" id="book" />
+      </div>
 
       <div className="relative mx-auto max-w-[1280px] px-6 py-24 md:px-10 md:py-32">
         <div className="grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
           {/* Framing */}
           <div>
             <Reveal>
-              <div className="section-label !text-teal-bright">Next step</div>
+              <div className="section-label">Next step</div>
             </Reveal>
 
             <Reveal delay={0.08}>
               <h2 className="mt-6 max-w-[560px] font-display text-display-xl">
-                <span>Book a 15–30 minute </span>
-                <span className="italic text-teal-bright">Introduction Call.</span>
+                <span>Book a <span className="whitespace-nowrap">15–30 minute</span> </span>
+                <span className="italic text-teal-deep">Introduction Call.</span>
               </h2>
             </Reveal>
 
             <Reveal delay={0.14}>
-              <p className="mt-7 max-w-[480px] text-[17px] leading-[1.7] text-ink-invert/75">
+              <p className="mt-7 max-w-[480px] text-[17px] leading-[1.7] text-ink-muted">
                 It is a fit-check, not a sales call. We don&apos;t diagnose on the
                 call and you don&apos;t leave with a plan. Thirty minutes tells us
                 both whether there&apos;s work here worth doing.
@@ -45,12 +55,12 @@ export default function FinalCTA() {
             <Reveal delay={0.2}>
               <ul className="mt-9 space-y-3">
                 {assurances.map((t) => (
-                  <li key={t} className="flex items-center gap-3 text-[14.5px] text-ink-invert/80">
+                  <li key={t} className="flex items-center gap-3 text-[14.5px] text-ink">
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
-                      <circle cx="8" cy="8" r="7" stroke="#7FD9CC" strokeWidth="1.1" />
+                      <circle cx="8" cy="8" r="7" stroke="#0F7F78" strokeOpacity="0.45" strokeWidth="1.1" />
                       <path
                         d="M5 8l2 2 4-4.5"
-                        stroke="#7FD9CC"
+                        stroke="#0F7F78"
                         strokeWidth="1.4"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -63,12 +73,12 @@ export default function FinalCTA() {
             </Reveal>
 
             <Reveal delay={0.26}>
-              <div className="mt-10 border-t border-white/10 pt-7">
-                <div className="mono-label mb-4 !text-ink-invert/55">Or reach out directly</div>
+              <div className="mt-10 border-t border-line pt-7">
+                <div className="mono-label mb-4">Or reach out directly</div>
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[14px]">
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="font-medium text-teal-bright underline decoration-white/20 underline-offset-4 transition-colors hover:text-white"
+                    className="font-medium text-teal underline decoration-teal/25 underline-offset-4 transition-colors hover:text-ink"
                   >
                     {CONTACT_EMAIL}
                   </a>
@@ -76,7 +86,7 @@ export default function FinalCTA() {
                     href={FOUNDER_LINKEDIN}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-teal-bright underline decoration-white/20 underline-offset-4 transition-colors hover:text-white"
+                    className="font-medium text-teal underline decoration-teal/25 underline-offset-4 transition-colors hover:text-ink"
                   >
                     LinkedIn — Stavros
                   </a>
@@ -84,7 +94,7 @@ export default function FinalCTA() {
                     href={COMPANY_LINKEDIN}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-teal-bright underline decoration-white/20 underline-offset-4 transition-colors hover:text-white"
+                    className="font-medium text-teal underline decoration-teal/25 underline-offset-4 transition-colors hover:text-ink"
                   >
                     LinkedIn — Vantage Rock
                   </a>
@@ -92,7 +102,7 @@ export default function FinalCTA() {
                     href={X_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-teal-bright underline decoration-white/20 underline-offset-4 transition-colors hover:text-white"
+                    className="font-medium text-teal underline decoration-teal/25 underline-offset-4 transition-colors hover:text-ink"
                   >
                     @VantageRock
                   </a>

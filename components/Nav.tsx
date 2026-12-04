@@ -1,6 +1,13 @@
 "use client";
 
-import { motion, useScroll, useTransform, useMotionTemplate, AnimatePresence } from "framer-motion";
+import {
+  motion,
+  useScroll,
+  useSpring,
+  useTransform,
+  useMotionTemplate,
+  AnimatePresence,
+} from "framer-motion";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import CTAButton from "./CTAButton";
@@ -9,19 +16,44 @@ import CTAButton from "./CTAButton";
 // On the homepage the browser still treats these as same-page anchors.
 const links = [
   { href: "/#services", label: "Services" },
-  { href: "/fpa", label: "FP&A" },
+  { href: "/#agents", label: "Agents" },
+  { href: "/#fpa", label: "FP&A" },
   { href: "/#how", label: "How it works" },
-  { href: "/#engagements", label: "Engagements" },
   { href: "/insights", label: "Insights" },
   { href: "/#about", label: "About" },
 ];
 
 export default function Nav() {
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
+  // Reading progress: a hairline of verdigris along the bottom of the bar.
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 });
+  const [active, setActive] = useState<string | null>(null);
   const backdropOpacity = useTransform(scrollY, [0, 100], [0.6, 0.92]);
   const borderOpacity = useTransform(scrollY, [0, 100], [0, 1]);
-  const backgroundColor = useMotionTemplate`rgba(244, 245, 242, ${backdropOpacity})`;
+  const backgroundColor = useMotionTemplate`rgba(251, 251, 249, ${backdropOpacity})`;
   const [open, setOpen] = useState(false);
+
+  // Which homepage section is on screen, so its link can say so.
+  useEffect(() => {
+    const ids = links
+      .map((l) => l.href)
+      .filter((h) => h.startsWith("/#"))
+      .map((h) => h.slice(2));
+    const els = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => !!el);
+    if (!els.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   // Lock body scroll when the mobile menu is open
   useEffect(() => {
@@ -39,6 +71,11 @@ export default function Nav() {
       <motion.div
         style={{ opacity: borderOpacity }}
         className="absolute bottom-0 left-0 right-0 h-px bg-line"
+      />
+      <motion.div
+        style={{ scaleX: progress }}
+        className="absolute bottom-[-1px] left-0 right-0 h-px origin-left bg-teal"
+        aria-hidden
       />
       <div className="mx-auto flex max-w-[1280px] items-center justify-between px-6 py-4 md:px-10">
         <a
@@ -58,17 +95,31 @@ export default function Nav() {
         </a>
 
         {/* Desktop links */}
-        <div className="hidden gap-9 text-[13.5px] text-ink-muted md:flex">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} className="transition-colors hover:text-ink">
-              {l.label}
-            </a>
-          ))}
+        <div className="hidden gap-8 text-[13.5px] text-ink-muted md:flex lg:gap-9">
+          {links.map((l) => {
+            const on = active !== null && l.href === `/#${active}`;
+            return (
+              <a
+                key={l.href}
+                href={l.href}
+                aria-current={on ? "true" : undefined}
+                className={`relative py-1 transition-colors hover:text-ink ${on ? "text-ink" : ""}`}
+              >
+                {l.label}
+                <span
+                  className={`absolute -bottom-[3px] left-0 right-0 h-px origin-left bg-brass transition-transform duration-500 ease-out ${
+                    on ? "scale-x-100" : "scale-x-0"
+                  }`}
+                  aria-hidden
+                />
+              </a>
+            );
+          })}
         </div>
 
         <div className="flex items-center gap-3">
           <div className="hidden sm:block">
-            <CTAButton variant="ghost" href="/#book">
+            <CTAButton href="/#book" className="!px-[18px] !py-[10px] !text-[13px]">
               Book a call
             </CTAButton>
           </div>

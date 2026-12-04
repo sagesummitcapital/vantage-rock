@@ -18,16 +18,16 @@ const config: Config = {
         },
         // Light surfaces
         paper: {
-          DEFAULT: "#F4F5F2", // off-white page background
+          DEFAULT: "#FBFBF9", // near-white page background
           raised: "#FFFFFF", // cards
-          sunken: "#E9ECE8", // subtle wells
+          sunken: "#F3F4F0", // subtle wells
           contrast: "#0B1A2A", // dark panels (AI oversight, CTA blocks)
         },
         // Semantic
         bg: {
-          DEFAULT: "#F4F5F2",
+          DEFAULT: "#FBFBF9",
           raised: "#FFFFFF",
-          sunken: "#E9ECE8",
+          sunken: "#F3F4F0",
         },
         ink: {
           DEFAULT: "#0B1A2A", // near-navy body text

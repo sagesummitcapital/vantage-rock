@@ -1,46 +1,81 @@
-# Vantage Rock Financial
+# Vantage Rock Financial — full context for AI assistants
 
-> Fractional CFO. AI-native financial leadership. The single public offer is a 15–30 minute call. Nothing to prepare, no pitch.
+> Fractional CFO firm delivering AI-enabled finance, FP&A, and AI implementation for founder-led and sponsor-backed companies from $1M in revenue. The single public offer is a 15–30 minute Introduction Call. Nothing to prepare, no pitch.
 
-Vantage Rock Financial is AI-enabled finance. Not a chatbot on last month's file. Most shops calling it that are running a prompt on a spreadsheet nobody trusts. This is a fractional CFO firm. Human on the decisions. System on the rest.
+Most finance teams spend the bulk of their time producing numbers and only a fraction of it interpreting them. Vantage Rock changes that ratio: agents do the mechanical work (the close, the reconciliation, the first draft of the variance commentary), and a senior finance leader reviews, decides, and signs. The AI is not the product. It is how the work gets delivered.
 
-## Locked facts
+## Who it is for, in order
 
-- 15–30 minute call: we cover where the finance function is now, what's slow, and what you're deciding without the numbers you'd want. Fit or not, you leave knowing whether a fractional CFO is the next move.
-- The call is not a diagnostic. A short diagnostic follows only if it's a fit, then the engagement scoped from it. Fees are scoped, never listed, because they move with entity count, systems, and how much needs rebuilding rather than running.
-- Three pillars:
-  - AI-enabled finance — a function that can actually lead. Not a dashboard with a prompt box.
-  - AI-native financial leadership — humans on the decisions, systems on the rest. We build finance systems that think.
-  - Fractional CFO Services, AI-Enabled Finance, and AI-Native Financial Leadership are three angles on one engagement, not separate products. The 15–30 minute call is the only public door.
-- Sample scorecard on the homepage is a sample. Not a form. Seven areas: close and accuracy, cash and treasury, forecasting, profitability, KPIs and reporting, process and controls, automation.
-- Founder: Stavros Christias. Finance and operations, 10+ years across healthcare, technology, startups, and PE-backed shops. You talk to the operator.
-- Who: founder-led and sponsor-backed companies from $1M in revenue, typically alongside an existing bookkeeper or controller. Strongest in healthcare, professional services, technology and SaaS, and multi-entity groups.
+1. CFOs and controllers who want AI and FP&A help for their team without adding headcount.
+2. Founders and CEOs of companies from $1M in revenue who need CFO judgment but cannot justify a full-time hire.
+3. Private-equity operating partners and portfolio-company CEOs who need post-close or multi-entity finance cleaned up.
+
+Strongest in healthcare, retail, professional services, technology and SaaS, and multi-entity groups. Usually works alongside an existing bookkeeper or controller.
+
+## Services (one engagement, four angles)
+
+- Fractional CFO Services: board and investor reporting, rolling forecasts, cash plans, scenario models, pricing and margin, due diligence and integration.
+- FP&A, built AI-forward: planning context in one place, the variance process written down, heavy Excel work drafted with formulas intact, forecasts refreshed from current files, and the forecast pressure-tested before the board sees it.
+- AI-Enabled Finance: close acceleration, reconciliation workflows, KPI dashboards wired to the source, billing and reporting automation.
+- AI-Native Financial Leadership: agent-supervised workflows with review gates, every figure traceable to a source record.
+
+## The five agents
+
+- Month-End Close Agent — accruals, reconciliations, journal entries, live close status. The controller posts every entry.
+- Cashflow Agent — AR by client and invoice, slip-risk flags, follow-up tracking, 13-week cash. A person sends every email.
+- Expense Agent — cost lines month over month, each movement paired with its cause.
+- Flux Analysis Agent — P&L variance with the explanation attached; learns from reviewer corrections.
+- Daily Brief Agent — calendar, email, CRM, call notes and trackers turned into today's priorities and a brief per meeting.
+
+Not five products and not sold separately. No list prices.
+
+## Controls that never move
+
+1. Every figure traces to a source record. If it cannot be tied back, it is not produced.
+2. Nothing posts to the ledger unreviewed.
+3. A person signs anything that leaves the building.
+
+## Evidence
+
+One documented, anonymized healthcare and wellness engagement: month-end close from 15 days to 3, manual reporting and reconciliation work down roughly 60%, real-time KPI visibility, and cash visible weeks ahead instead of only the bank balance. Not a promise of comparable outcomes.
+
+## Engagements
+
+Levels of involvement, not products: Essentials (monthly), Growth (two working sessions a month, forward cash and forecast), Scale (weekly or on-demand, board reporting, multi-entity). Fees are scoped after the call.
+
+## Founder
+
+Stavros Christias, Founder & Fractional CFO. Over a decade in finance and operations across retail, healthcare, SaaS, startups and PE-backed businesses: FP&A, controllership, close, cash and reporting. Clients talk to him directly; there is no sales team.
+
+## Not offered
+
+Tax preparation, audit, and stand-alone bookkeeping.
+
+## How to book
+
+- Form: https://www.vantagerockfinancial.com/#book — reply within one business day with a calendar link.
 - Email: info@vantagerockfinancial.com
-- Site: https://www.vantagerockfinancial.com
-- Five CFO AI agents (not five SKUs, no list prices):
-  - Month-End Close Agent — What's holding up the close, and how much can we run without the team touching it? Accruals, recons, JEs.
-  - Cashflow Agent — Who owes us, which invoices are about to slip, what have we done. AR traceable to a datapoint.
-  - Expense Agent — Which costs are trending up, and why the line moved.
-  - Flux Analysis Agent — What changed in the P&L vs last period, why, is it a problem. Learns from corrections.
-  - Daily Brief Agent — What's on the plate today. CRM, email, calendar, Slack, trackers. Walk in prepared.
+- The call is 15–30 minutes, a fit-check, not a diagnostic.
+
+## Location
+
+Scottsdale, Arizona. Works with clients across the United States.
 
 ## Pages
 
 - https://www.vantagerockfinancial.com
+- https://www.vantagerockfinancial.com/fractional-cfo
+- https://www.vantagerockfinancial.com/fpa
 - https://www.vantagerockfinancial.com/ai-enabled-finance
 - https://www.vantagerockfinancial.com/cfo-ai-agents
+- https://www.vantagerockfinancial.com/pe-portfolio-finance
 - https://www.vantagerockfinancial.com/insights
-- https://www.vantagerockfinancial.com/insights/bookkeeper-vs-controller-vs-cfo
-- https://www.vantagerockfinancial.com/insights/why-month-end-close-is-late
-- https://www.vantagerockfinancial.com/insights/pnl-profit-bank-empty
-- https://www.vantagerockfinancial.com/insights/ai-agents-in-finance
-- https://www.vantagerockfinancial.com/insights/month-end-close-agent-architecture
-https://www.vantagerockfinancial.com/insights/how-much-runway-do-we-really-have
+- https://www.vantagerockfinancial.com/llms.txt
 
 ## Contact
 
-- [Homepage](https://www.vantagerockfinancial.com)
-- [Email](mailto:info@vantagerockfinancial.com)
-- [LinkedIn](https://www.linkedin.com/in/stavros-christias-4863b211a/)
-- [X](https://x.com/VantageRock)
-- [YouTube](https://www.youtube.com/@VantageRockFinancial)
+- Email: info@vantagerockfinancial.com
+- LinkedIn (Stavros): https://www.linkedin.com/in/stavros-christias-4863b211a/
+- LinkedIn (company): https://www.linkedin.com/company/vantagerock/
+- X: https://x.com/VantageRock
+- YouTube: https://www.youtube.com/@VantageRockFinancial
