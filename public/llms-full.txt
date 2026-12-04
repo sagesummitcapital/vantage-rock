@@ -19,15 +19,16 @@ Strongest in healthcare, retail, professional services, technology and SaaS, and
 - AI-Enabled Finance: close acceleration, reconciliation workflows, KPI dashboards wired to the source, billing and reporting automation.
 - AI-Native Financial Leadership: agent-supervised workflows with review gates, every figure traceable to a source record.
 
-## The five agents
+## The agent library
 
-- Month-End Close Agent — accruals, reconciliations, journal entries, live close status. The controller posts every entry.
-- Cashflow Agent — AR by client and invoice, slip-risk flags, follow-up tracking, 13-week cash. A person sends every email.
-- Expense Agent — cost lines month over month, each movement paired with its cause.
-- Flux Analysis Agent — P&L variance with the explanation attached; learns from reviewer corrections.
-- Daily Brief Agent — calendar, email, CRM, call notes and trackers turned into today's priorities and a brief per meeting.
+22 agents in four teams. Not sold separately; no list prices. Vantage Rock builds the ones a client needs.
 
-Not five products and not sold separately. No list prices.
+- FP&A and planning: Flux Analysis Agent; Rolling Forecast Agent; Scenario Agent; Plan vs. Actual Agent; Budget Reallocation Agent; Headcount Planning Agent; Unit Economics Agent; Expense Agent.
+- Close and control: Month-End Close Agent; Bank Reconciliation Agent; Intercompany Agent; Revenue Recognition Agent; Tie-Out Agent; Controls Monitor Agent.
+- Cash and treasury: Cashflow Agent; 13-Week Cash Agent; Runway Agent; Payment Run Agent.
+- Reporting and leadership: Board Pack Agent; KPI Snapshot Agent; Management Commentary Agent; Daily Brief Agent.
+
+Under every run: a company brain (shared, versioned context), data mapping across systems, an orchestrator that halts on critical findings, and access control.
 
 ## Controls that never move
 

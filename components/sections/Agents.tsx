@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-mot
 import Reveal from "../Reveal";
 import SectionHead from "../SectionHead";
 import { EASE_OUT } from "@/lib/motion";
-import { AGENTS } from "@/lib/agents";
+import { AGENTS, PLATFORM, TEAMS, teamOf } from "@/lib/agents";
 
 /**
  * The agents, shown working. Pick one and its run plays out step by step,
@@ -20,8 +20,8 @@ import { AGENTS } from "@/lib/agents";
 
 const agents = AGENTS;
 
-const STEP_MS = 850; // between steps
-const HOLD_MS = 3600; // on the finished run, before the next agent
+const STEP_MS = 780; // between steps
+const HOLD_MS = 3400; // on the finished run, before the next agent
 
 export default function Agents() {
   const reduce = useReducedMotion();
@@ -34,6 +34,10 @@ export default function Agents() {
   const [started, setStarted] = useState(false);
 
   const agent = agents[active];
+  const team = teamOf(agent.team);
+  const roster = agents
+    .map((a, i) => ({ a, i }))
+    .filter(({ a }) => a.team === agent.team);
   const total = agent.steps.length;
   const done = shown >= total;
 
@@ -61,10 +65,17 @@ export default function Agents() {
     return () => window.clearTimeout(t);
   }, [reduce, started, inView, done, paused, shown]);
 
-  function select(i: number) {
-    if (i === active) return;
-    setActive(i);
-    setShown(reduce ? agents[i].steps.length : 0);
+  function select(i: number, scroll = false) {
+    if (i !== active) {
+      setActive(i);
+      setShown(reduce ? agents[i].steps.length : 0);
+    }
+    if (scroll) {
+      const el = consoleRef.current;
+      if (el && el.getBoundingClientRect().top < 0) {
+        el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      }
+    }
   }
 
   const status = done ? "Awaiting review" : shown === 0 ? "Starting" : "Running";
@@ -83,7 +94,7 @@ export default function Agents() {
           <p className="-mt-6 mb-14 max-w-[620px] text-[16.5px] leading-[1.65] text-ink-muted">
             These agents increase revenue, reduce manual work, automate reporting,
             watch costs, support sales with calculators, and run FP&A. They are not
-            five products. They are how the{" "}
+            products. They are how the{" "}
             <Link
               href="/fractional-cfo"
               className="text-teal underline decoration-teal/30 underline-offset-2 hover:text-teal-deep"
@@ -92,6 +103,39 @@ export default function Agents() {
             </Link>{" "}
             work gets done, on your data, under review.
           </p>
+        </Reveal>
+
+        {/* Teams */}
+        <Reveal>
+          <div className="mb-8 border-b border-line">
+            <div className="no-scrollbar -mx-6 flex gap-7 overflow-x-auto px-6 md:mx-0 md:gap-10 md:px-0">
+              {TEAMS.map((t) => {
+                const on = t.id === agent.team;
+                const first = agents.findIndex((a) => a.team === t.id);
+                const count = agents.filter((a) => a.team === t.id).length;
+                return (
+                  <button
+                    key={t.id}
+                    onClick={() => select(first)}
+                    aria-pressed={on}
+                    className={`relative flex flex-shrink-0 items-baseline gap-2 pb-4 text-[14.5px] font-medium transition-colors duration-300 ${
+                      on ? "text-ink" : "text-ink-dim hover:text-ink"
+                    }`}
+                  >
+                    {t.name}
+                    <span className="tabular text-[12px] font-normal text-ink-dim">{count}</span>
+                    {on && (
+                      <motion.span
+                        layoutId="agent-team-rule"
+                        className="absolute inset-x-0 -bottom-px h-[2px] bg-teal"
+                        transition={{ duration: 0.5, ease: EASE_OUT }}
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </Reveal>
 
         <div
@@ -108,7 +152,10 @@ export default function Agents() {
               aria-label="Agents"
               className="no-scrollbar -mx-6 flex gap-2 overflow-x-auto px-6 lg:mx-0 lg:block lg:space-y-0 lg:overflow-visible lg:px-0"
             >
-              {agents.map((a, i) => {
+              <p className="mb-4 hidden text-[13.5px] leading-[1.55] text-ink-dim lg:block">
+                {team.line}
+              </p>
+              {roster.map(({ a, i }) => {
                 const on = i === active;
                 return (
                   <button
@@ -118,7 +165,7 @@ export default function Agents() {
                     aria-selected={on}
                     aria-controls="agent-console"
                     onClick={() => select(i)}
-                    className={`group relative flex-shrink-0 rounded-lg border text-left transition-colors duration-300 lg:block lg:w-full lg:rounded-none lg:border-0 lg:border-t lg:border-line lg:py-5 lg:pl-6 lg:pr-2 lg:last:border-b ${
+                    className={`group relative flex-shrink-0 rounded-lg border text-left transition-colors duration-300 lg:block lg:w-full lg:rounded-none lg:border-0 lg:border-t lg:border-line lg:py-4 lg:pl-6 lg:pr-2 lg:last:border-b ${
                       on
                         ? "border-teal/40 bg-bg-raised lg:bg-transparent"
                         : "border-line bg-bg-raised hover:border-line-strong lg:bg-transparent"
@@ -326,6 +373,78 @@ export default function Agents() {
           </Reveal>
         </div>
 
+        {/* The whole library at a glance. Any name opens its run in the console. */}
+        <div className="mt-20">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+              <h3 className="font-display text-[24px] tracking-tighter2 text-ink md:text-[27px]">
+                The library
+              </h3>
+              <p className="tabular text-[13px] text-ink-dim">
+                {agents.length} agents · {TEAMS.length} teams · every run ends with a person
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="grid gap-x-10 gap-y-10 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+            {TEAMS.map((t, ti) => (
+              <Reveal key={t.id} delay={ti * 0.06}>
+                <div>
+                  <div className="mono-label mb-4 flex items-center gap-2.5">
+                    <span className={`h-1.5 w-1.5 rounded-full ${t.id === agent.team ? "bg-teal" : "bg-line-strong"}`} aria-hidden />
+                    {t.name}
+                  </div>
+                  <ul className="space-y-0.5">
+                    {agents.map((a, i) =>
+                      a.team !== t.id ? null : (
+                        <li key={a.id}>
+                          <button
+                            onClick={() => select(i, true)}
+                            className={`group flex w-full items-center justify-between gap-3 rounded-md py-1.5 text-left text-[14.5px] transition-colors duration-200 ${
+                              i === active ? "text-teal-deep" : "text-ink-muted hover:text-ink"
+                            }`}
+                          >
+                            <span>{a.name.replace(/ Agent$/, "")}</span>
+                            <svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 14 14"
+                              fill="none"
+                              aria-hidden
+                              className={`flex-shrink-0 transition-all duration-300 ease-out ${
+                                i === active
+                                  ? "translate-x-0 opacity-100"
+                                  : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                              }`}
+                            >
+                              <path d="M2 7h9.5M8 3.5L11.5 7 8 10.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                          </button>
+                        </li>
+                      ),
+                    )}
+                  </ul>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          {/* What every run sits on */}
+          <Reveal delay={0.1}>
+            <div className="mt-12 rounded-xl border border-line bg-bg-sunken/60 p-6 md:p-7">
+              <div className="mono-label mb-5">Under every run</div>
+              <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                {PLATFORM.map((p) => (
+                  <div key={p.name}>
+                    <dt className="text-[14.5px] font-medium text-ink">{p.name}</dt>
+                    <dd className="mt-1.5 text-[13.5px] leading-[1.55] text-ink-muted">{p.does}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </Reveal>
+        </div>
+
         <Reveal delay={0.1}>
           <Link
             href="/cfo-ai-agents"
@@ -350,7 +469,9 @@ export default function Agents() {
           <h3>Every agent, in full</h3>
           {agents.map((a) => (
             <article key={a.id}>
-              <h4>{a.name}</h4>
+              <h4>
+                {a.name} ({teamOf(a.team).name})
+              </h4>
               <p>Question it answers: {a.q}</p>
               <p>{a.does}</p>
               <p>Reads: {a.reads}</p>

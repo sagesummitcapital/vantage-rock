@@ -14,7 +14,7 @@ import FAQ from "@/components/sections/FAQ";
 import FinalCTA from "@/components/sections/FinalCTA";
 import Footer from "@/components/Footer";
 import { FAQS } from "@/lib/faqs";
-import { AGENTS } from "@/lib/agents";
+import { AGENTS, teamOf } from "@/lib/agents";
 import {
   SITE_URL,
   SITE_NAME,
@@ -126,7 +126,7 @@ export default function Home() {
       "@id": `${SITE_URL}/#agents`,
       name: "Finance agents run by Vantage Rock Financial",
       description:
-        "Five agents that run the repeating finance work inside a fractional CFO engagement. A person reviews every output; nothing posts to the ledger or leaves the company unreviewed.",
+        `${AGENTS.length} agents across FP&A, close, cash and reporting that run the repeating finance work inside a fractional CFO engagement. A person reviews every output; nothing posts to the ledger or leaves the company unreviewed.`,
       itemListElement: AGENTS.map((a, i) => ({
         "@type": "ListItem",
         position: i + 1,
@@ -134,7 +134,7 @@ export default function Home() {
           "@type": "Service",
           name: a.name,
           description: `${a.does} Question it answers: ${a.q} Reads: ${a.reads}. Review gate: ${a.gate.what}, signed off by ${a.gate.who.toLowerCase()}.`,
-          serviceType: "AI agent for finance operations",
+          serviceType: `AI agent for finance: ${teamOf(a.team).name}`,
           provider: { "@id": `${SITE_URL}/#organization` },
           isRelatedTo: { "@type": "Service", name: "Fractional CFO Services" },
           url: `${SITE_URL}/cfo-ai-agents`,
