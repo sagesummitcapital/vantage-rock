@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-mot
 import Reveal from "../Reveal";
 import SectionHead from "../SectionHead";
 import { EASE_OUT } from "@/lib/motion";
+import { GITHUB_AGENTS_URL } from "@/lib/site";
 import { AGENTS, PLATFORM, TEAMS, teamOf } from "@/lib/agents";
 
 /**
@@ -124,6 +125,11 @@ export default function Agents() {
                   >
                     {t.name}
                     <span className="tabular text-[12px] font-normal text-ink-dim">{count}</span>
+                    {t.id === "fpa" && (
+                      <span className="rounded-full border border-teal/30 bg-teal/[0.06] px-1.5 py-px text-[10.5px] font-medium text-teal-deep">
+                        Free
+                      </span>
+                    )}
                     {on && (
                       <motion.span
                         layoutId="agent-team-rule"
@@ -358,6 +364,30 @@ export default function Agents() {
                       Awaiting sign-off · {agent.gate.who}
                     </span>
                   </motion.div>
+
+                  {agent.repo && (
+                    <a
+                      href={`${GITHUB_AGENTS_URL}/tree/main/${agent.repo}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group mt-3 flex items-center justify-between gap-3 rounded-lg border border-line px-4 py-3 text-[13px] text-ink-muted transition-colors duration-300 hover:border-teal/40 hover:text-ink"
+                    >
+                      <span className="flex items-center gap-2.5">
+                      <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden className="flex-shrink-0">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+                      </svg>
+                        <span>
+                          <span className="font-medium text-ink">Free and open source.</span> Run it on your own CSV or Excel exports.
+                        </span>
+                      </span>
+                      <span className="flex flex-shrink-0 items-center gap-1.5 font-medium text-teal">
+                        GitHub
+                        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden className="transition-transform duration-300 ease-out group-hover:-translate-y-[1px] group-hover:translate-x-[2px]">
+                          <path d="M3 9L9 3M9 3H4M9 3V8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                        </svg>
+                      </span>
+                    </a>
+                  )}
                 </motion.div>
               </AnimatePresence>
 
@@ -373,8 +403,40 @@ export default function Agents() {
           </Reveal>
         </div>
 
+        {/* The FP&A team is free and open source */}
+        <Reveal>
+          <a
+            href={GITHUB_AGENTS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-16 grid items-center gap-6 rounded-xl border border-line-strong bg-bg-raised p-6 transition-colors duration-300 hover:border-teal/50 md:grid-cols-[auto_1fr_auto] md:gap-8 md:p-8"
+          >
+            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-line text-ink transition-colors duration-300 group-hover:border-teal/40 group-hover:text-teal-deep">
+              <svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden>
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+              </svg>
+            </span>
+            <span>
+              <span className="block font-display text-[22px] leading-[1.25] tracking-tighter2 text-ink md:text-[25px]">
+                The eight FP&amp;A agents are free on GitHub.
+              </span>
+              <span className="mt-2 block max-w-[640px] text-[14.5px] leading-[1.6] text-ink-muted">
+                Open source, Apache 2.0. Each one runs on CSV or Excel exports from any accounting
+                system and ends at a review gate. For agents connected to your systems in real time,
+                book a call.
+              </span>
+            </span>
+            <span className="inline-flex items-center gap-2 text-[14px] font-medium text-teal transition-colors group-hover:text-teal-deep">
+              View the repo
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden className="transition-transform duration-300 ease-out group-hover:-translate-y-[2px] group-hover:translate-x-[2px]">
+                <path d="M3 9L9 3M9 3H4M9 3V8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+              </svg>
+            </span>
+          </a>
+        </Reveal>
+
         {/* The whole library at a glance. Any name opens its run in the console. */}
-        <div className="mt-20">
+        <div className="mt-16">
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
               <h3 className="font-display text-[24px] tracking-tighter2 text-ink md:text-[27px]">
@@ -393,6 +455,16 @@ export default function Agents() {
                   <div className="mono-label mb-4 flex items-center gap-2.5">
                     <span className={`h-1.5 w-1.5 rounded-full ${t.id === agent.team ? "bg-teal" : "bg-line-strong"}`} aria-hidden />
                     {t.name}
+                    {t.id === "fpa" && (
+                      <a
+                        href={GITHUB_AGENTS_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="ml-1 rounded-full border border-teal/30 bg-teal/[0.06] px-1.5 py-px text-[10.5px] font-medium text-teal-deep hover:border-teal"
+                      >
+                        Free on GitHub
+                      </a>
+                    )}
                   </div>
                   <ul className="space-y-0.5">
                     {agents.map((a, i) =>

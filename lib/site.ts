@@ -17,6 +17,10 @@ export const COMPANY_LINKEDIN = "https://www.linkedin.com/company/vantagerock/";
 export const X_URL = "https://x.com/VantageRock";
 export const YOUTUBE_URL = "https://www.youtube.com/@VantageRockFinancial";
 
+/** Free, open-source FP&A agents (CSV / Excel). Apache 2.0. */
+export const GITHUB_ORG = "https://github.com/VantageRockFinancial";
+export const GITHUB_AGENTS_URL = `${GITHUB_ORG}/finance-agents`;
+
 export const LOCATION = { city: "Scottsdale", region: "AZ", country: "US" };
 
 /** The one offer. Every CTA on the site points here. */
@@ -27,4 +31,5 @@ export const SAME_AS = [
   COMPANY_LINKEDIN,
   X_URL,
   YOUTUBE_URL,
+  GITHUB_ORG,
 ];

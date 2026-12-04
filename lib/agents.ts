@@ -28,6 +28,8 @@ export type Agent = {
   steps: string[];
   tiles: { k: string; v: string }[];
   gate: { what: string; who: string };
+  /** Folder in the free GitHub repo, for agents released open source. */
+  repo?: string;
 };
 
 export const TEAMS: Team[] = [
@@ -50,6 +52,7 @@ export const AGENTS: Agent[] = [
   {
     id: "flux",
     team: "fpa",
+    repo: "agents/flux-analysis",
     name: "Flux Analysis Agent",
     short: "Flux",
     q: "What changed in the P&L, why, and is it a problem?",
@@ -72,6 +75,7 @@ export const AGENTS: Agent[] = [
   {
     id: "forecast",
     team: "fpa",
+    repo: "agents/rolling-forecast",
     name: "Rolling Forecast Agent",
     short: "Forecast",
     q: "Is the forecast built on this week's numbers, and what moved since the last version?",
@@ -94,6 +98,7 @@ export const AGENTS: Agent[] = [
   {
     id: "scenario",
     team: "fpa",
+    repo: "agents/scenario-planning",
     name: "Scenario Agent",
     short: "Scenarios",
     q: "What happens to cash and covenants if the biggest assumptions go the wrong way?",
@@ -116,6 +121,7 @@ export const AGENTS: Agent[] = [
   {
     id: "pva",
     team: "fpa",
+    repo: "agents/plan-vs-actual",
     name: "Plan vs. Actual Agent",
     short: "Plan vs. actual",
     q: "Where did we miss plan, and was it timing, volume, price or cost?",
@@ -138,6 +144,7 @@ export const AGENTS: Agent[] = [
   {
     id: "realloc",
     team: "fpa",
+    repo: "agents/budget-reallocation",
     name: "Budget Reallocation Agent",
     short: "Reallocation",
     q: "Where is budget sitting unused, and where would it earn more?",
@@ -160,6 +167,7 @@ export const AGENTS: Agent[] = [
   {
     id: "headcount",
     team: "fpa",
+    repo: "agents/headcount-planning",
     name: "Headcount Planning Agent",
     short: "Headcount",
     q: "What does the hiring plan really cost, and what if start dates slip?",
@@ -182,6 +190,7 @@ export const AGENTS: Agent[] = [
   {
     id: "unit",
     team: "fpa",
+    repo: "agents/unit-economics",
     name: "Unit Economics Agent",
     short: "Unit economics",
     q: "Which customers, products and channels actually make money?",
@@ -204,6 +213,7 @@ export const AGENTS: Agent[] = [
   {
     id: "expense",
     team: "fpa",
+    repo: "agents/expense-analysis",
     name: "Expense Agent",
     short: "Expense",
     q: "Which costs are trending up, and which ones need my attention?",

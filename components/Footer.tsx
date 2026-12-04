@@ -7,6 +7,7 @@ import {
   YOUTUBE_URL,
   CTA_LABEL,
   LOCATION,
+  GITHUB_AGENTS_URL,
 } from "@/lib/site";
 
 const columns: { h: string; links: { label: string; href: string; external?: boolean }[] }[] = [
@@ -18,6 +19,7 @@ const columns: { h: string; links: { label: string; href: string; external?: boo
       { label: "AI-enabled finance", href: "/ai-enabled-finance" },
       { label: "CFO AI agents", href: "/cfo-ai-agents" },
       { label: "PE portfolio finance", href: "/pe-portfolio-finance" },
+      { label: "Free FP&A agents (GitHub)", href: GITHUB_AGENTS_URL, external: true },
     ],
   },
   {

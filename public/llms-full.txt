@@ -30,6 +30,10 @@ Strongest in healthcare, retail, professional services, technology and SaaS, and
 
 Under every run: a company brain (shared, versioned context), data mapping across systems, an orchestrator that halts on critical findings, and access control.
 
+## Free on GitHub
+
+The eight FP&A and planning agents are open source (Apache 2.0) at https://github.com/VantageRockFinancial/finance-agents. They run on CSV or Excel exports and end at a review gate. Connected, real-time versions and the other teams' agents are built in an engagement.
+
 ## Controls that never move
 
 1. Every figure traces to a source record. If it cannot be tied back, it is not produced.

@@ -23,6 +23,7 @@ import {
   FOUNDER_TITLE,
   FOUNDER_LINKEDIN,
   SAME_AS,
+  GITHUB_AGENTS_URL,
 } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -138,8 +139,20 @@ export default function Home() {
           provider: { "@id": `${SITE_URL}/#organization` },
           isRelatedTo: { "@type": "Service", name: "Fractional CFO Services" },
           url: `${SITE_URL}/cfo-ai-agents`,
+          ...(a.repo ? { sameAs: `${GITHUB_AGENTS_URL}/tree/main/${a.repo}` } : {}),
         },
       })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      name: "Vantage Rock finance agents",
+      description:
+        "Free, open-source FP&A agents: Flux Analysis, Rolling Forecast, Scenario, Plan vs. Actual, Budget Reallocation, Headcount Planning, Unit Economics and Expense. Each runs on CSV or Excel exports, is backed by a deterministic Python script, and ends at a review gate.",
+      codeRepository: GITHUB_AGENTS_URL,
+      programmingLanguage: "Python",
+      license: "https://www.apache.org/licenses/LICENSE-2.0",
+      author: { "@id": `${SITE_URL}/#organization` },
     },
   ];
 
