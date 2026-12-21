@@ -171,7 +171,7 @@ export default function AiEnabledFinancePage() {
                 .
               </p>
               <p>
-                Want more on SCORECARD?{" "}
+                Want to know which agents fit your finance function?{" "}
                 <a
                   href="mailto:info@vantagerockfinancial.com"
                   className="text-teal underline decoration-teal/30 underline-offset-2 transition-colors hover:text-teal-deep"
