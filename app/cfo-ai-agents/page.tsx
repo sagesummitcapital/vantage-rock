@@ -11,7 +11,7 @@ const PATH = "/cfo-ai-agents";
 const CANONICAL = `${SITE_URL}${PATH}`;
 const TITLE = "CFO AI agents: close, cash, expense, flux, daily brief";
 const DESCRIPTION =
-  "Five CFO AI agents. Month-End Close Agent, Cashflow Agent, Expense Agent, Flux Analysis Agent, Daily Brief Agent. Human on the decisions. Agents on the rest. Not a chatbot on last month's file.";
+  "Five featured CFO AI agents from Vantage Rock's library of 22. Month-End Close Agent, Cashflow Agent, Expense Agent, Flux Analysis Agent, Daily Brief Agent. Human on the decisions. Agents on the rest. Not a chatbot on last month's file.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -201,18 +201,20 @@ export default function CfoAiAgentsPage() {
               AI-enabled finance
             </p>
             <h1 className="mt-3 font-display text-display-xl text-ink">
-              Fractional CFO. Five agents on the work.
+              Fractional CFO. Five featured agents on the work.
             </h1>
             <p className="mt-5 font-display text-[22px] italic leading-[1.35] tracking-[-0.02em] text-ink-muted md:text-[24px]">
-              Close, cash, expenses, flux, the daily brief. Not five products.
+              Close, cash, expenses, flux, the daily brief. Five featured agents from a library of 22.
             </p>
 
             <div className="mt-12 space-y-6 text-[17px] leading-[1.7] text-ink">
               <p>
                 AI-enabled finance is a finance function that can actually lead.
                 These five agents run the repeating finance work: close, cash,
-                expense, flux, and the day. They are not five SKUs with list
-                prices.
+                expense, flux, and the day. They are featured from a library
+                of 22 agents in four teams: FP&amp;A and planning, close and
+                control, cash and treasury, and reporting and leadership. None
+                of them is a SKU with a list price.
               </p>
               <p>
                 AI-native financial leadership means the operator stays on
@@ -221,7 +223,7 @@ export default function CfoAiAgentsPage() {
               </p>
             </div>
 
-            <nav aria-label="The five agents" className="mt-10">
+            <nav aria-label="The five featured agents" className="mt-10">
               <ul className="space-y-2 font-mono text-[13px] text-teal">
                 {agents.map((a) => (
                   <li key={a.id}>
@@ -246,7 +248,7 @@ export default function CfoAiAgentsPage() {
                 </p>
                 <p className="mt-4 text-[17px] leading-[1.7] text-ink">{a.does}</p>
                 <p className="mt-3 font-mono text-[12px] tracking-[0.04em] text-ink-muted">
-                  SCORECARD: {a.area}
+                  Part of the library: {a.area}
                 </p>
               </section>
             ))}
@@ -268,7 +270,7 @@ export default function CfoAiAgentsPage() {
                 .
               </p>
               <p className="mt-4 text-[17px] leading-[1.7] text-ink">
-                Want more on SCORECARD?{" "}
+                Want to know which agents fit your finance function?{" "}
                 <a
                   href="mailto:info@vantagerockfinancial.com"
                   className="text-teal underline decoration-teal/30 underline-offset-2 hover:text-teal-deep"
